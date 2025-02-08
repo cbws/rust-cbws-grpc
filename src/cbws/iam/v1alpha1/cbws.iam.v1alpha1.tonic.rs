@@ -1,0 +1,1236 @@
+// @generated
+/// Generated client implementations.
+pub mod iam_service_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    #[derive(Debug, Clone)]
+    pub struct IamServiceClient<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl IamServiceClient<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> IamServiceClient<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> IamServiceClient<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            IamServiceClient::new(InterceptedService::new(inner, interceptor))
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        pub async fn list_service_accounts(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListServiceAccountsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListServiceAccountsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/ListServiceAccounts",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "ListServiceAccounts",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Gets a service account. Requires `iam.cbws.xyz/ServiceAccount/get` on
+ the service account.
+*/
+        pub async fn get_service_account(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/GetServiceAccount",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "GetServiceAccount"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Creates a service account in a project and returns it. Requires
+ `iam.cbws.xyz/ServiceAccount/create` on the project.
+
+ The new account gets a system-managed key straight away, so it can
+ sign and get access tokens without a user-managed key.
+*/
+        pub async fn create_service_account(
+            &mut self,
+            request: impl tonic::IntoRequest<super::CreateServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/CreateServiceAccount",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "CreateServiceAccount",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Deletes a service account and all of its keys. Requires
+ `iam.cbws.xyz/ServiceAccount/delete` on the service account.
+
+ Role bindings that name the account on other resources are not
+ removed. Remove them from those resources' policies.
+*/
+        pub async fn delete_service_account(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<()>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccount",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "DeleteServiceAccount",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Generates an OAuth 2.0 access token for a service account, valid for
+ one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
+ the service account.
+*/
+        pub async fn generate_access_token(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GenerateAccessTokenRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GenerateAccessTokenResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/GenerateAccessToken",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "GenerateAccessToken",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Lists the keys of a service account, newest first. Requires
+ `iam.cbws.xyz/ServiceAccountKey/list` on the service account.
+
+ A key is listed once its validity has started. The listed keys carry
+ no key material. Use
+ [GetServiceAccountKey][cbws.iam.v1alpha1.IAMService.GetServiceAccountKey]
+ for a key's public key.
+*/
+        pub async fn list_service_account_keys(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListServiceAccountKeysRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListServiceAccountKeysResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/ListServiceAccountKeys",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "ListServiceAccountKeys",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Gets a service account key with its public key. Requires
+ `iam.cbws.xyz/ServiceAccountKey/get` on the key.
+*/
+        pub async fn get_service_account_key(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetServiceAccountKeyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ServiceAccountKey>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/GetServiceAccountKey",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "GetServiceAccountKey",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Creates a user-managed key for a service account and returns it with
+ its private key. Requires `iam.cbws.xyz/ServiceAccountKey/create` on
+ the service account.
+
+ The private key is returned only in this response. CBWS does not keep
+ it, so store it safely: it lets anyone who holds it act as the service
+ account.
+*/
+        pub async fn create_service_account_key(
+            &mut self,
+            request: impl tonic::IntoRequest<super::CreateServiceAccountKeyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ServiceAccountKey>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/CreateServiceAccountKey",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "CreateServiceAccountKey",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Deletes a user-managed service account key. Requires
+ `iam.cbws.xyz/ServiceAccountKey/delete` on the key. System-managed keys
+ cannot be deleted.
+*/
+        pub async fn delete_service_account_key(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteServiceAccountKeyRequest>,
+        ) -> std::result::Result<tonic::Response<()>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccountKey",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.iam.v1alpha1.IAMService",
+                        "DeleteServiceAccountKey",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        /** Gets the IAM policy of a service account. Requires
+ `iam.cbws.xyz/ServiceAccount/getIAMPolicy` on the service account.
+
+ The policy says who has access to the service account as a resource,
+ such as who may get tokens for it. It does not say what the service
+ account itself has access to. That is in the policies of the resources
+ it is granted on.
+
+ The `resource` is the service account's resource name,
+ `projects/{project}/serviceAccounts/{email}`.
+*/
+        pub async fn get_policy(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::policy::v1alpha1::GetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::policy::v1alpha1::Policy>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/GetPolicy",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "GetPolicy"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Replaces the IAM policy of a service account. Requires
+ `iam.cbws.xyz/ServiceAccount/setIAMPolicy` on the service account.
+
+ Use it to grant access to the service account as a resource, such as
+ the right to get tokens for it. To grant the service account access to
+ another resource, such as a project, set the policy of that resource.
+
+ The `resource` is the service account's resource name,
+ `projects/{project}/serviceAccounts/{email}`.
+*/
+        pub async fn set_policy(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::policy::v1alpha1::SetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::policy::v1alpha1::Policy>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/SetPolicy",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "SetPolicy"));
+            self.inner.unary(req, path, codec).await
+        }
+    }
+}
+/// Generated server implementations.
+pub mod iam_service_server {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    /// Generated trait containing gRPC methods that should be implemented for use with IamServiceServer.
+    #[async_trait]
+    pub trait IamService: std::marker::Send + std::marker::Sync + 'static {
+        async fn list_service_accounts(
+            &self,
+            request: tonic::Request<super::ListServiceAccountsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListServiceAccountsResponse>,
+            tonic::Status,
+        >;
+        /** Gets a service account. Requires `iam.cbws.xyz/ServiceAccount/get` on
+ the service account.
+*/
+        async fn get_service_account(
+            &self,
+            request: tonic::Request<super::GetServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status>;
+        /** Creates a service account in a project and returns it. Requires
+ `iam.cbws.xyz/ServiceAccount/create` on the project.
+
+ The new account gets a system-managed key straight away, so it can
+ sign and get access tokens without a user-managed key.
+*/
+        async fn create_service_account(
+            &self,
+            request: tonic::Request<super::CreateServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status>;
+        /** Deletes a service account and all of its keys. Requires
+ `iam.cbws.xyz/ServiceAccount/delete` on the service account.
+
+ Role bindings that name the account on other resources are not
+ removed. Remove them from those resources' policies.
+*/
+        async fn delete_service_account(
+            &self,
+            request: tonic::Request<super::DeleteServiceAccountRequest>,
+        ) -> std::result::Result<tonic::Response<()>, tonic::Status>;
+        /** Generates an OAuth 2.0 access token for a service account, valid for
+ one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
+ the service account.
+*/
+        async fn generate_access_token(
+            &self,
+            request: tonic::Request<super::GenerateAccessTokenRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::GenerateAccessTokenResponse>,
+            tonic::Status,
+        >;
+        /** Lists the keys of a service account, newest first. Requires
+ `iam.cbws.xyz/ServiceAccountKey/list` on the service account.
+
+ A key is listed once its validity has started. The listed keys carry
+ no key material. Use
+ [GetServiceAccountKey][cbws.iam.v1alpha1.IAMService.GetServiceAccountKey]
+ for a key's public key.
+*/
+        async fn list_service_account_keys(
+            &self,
+            request: tonic::Request<super::ListServiceAccountKeysRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListServiceAccountKeysResponse>,
+            tonic::Status,
+        >;
+        /** Gets a service account key with its public key. Requires
+ `iam.cbws.xyz/ServiceAccountKey/get` on the key.
+*/
+        async fn get_service_account_key(
+            &self,
+            request: tonic::Request<super::GetServiceAccountKeyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ServiceAccountKey>,
+            tonic::Status,
+        >;
+        /** Creates a user-managed key for a service account and returns it with
+ its private key. Requires `iam.cbws.xyz/ServiceAccountKey/create` on
+ the service account.
+
+ The private key is returned only in this response. CBWS does not keep
+ it, so store it safely: it lets anyone who holds it act as the service
+ account.
+*/
+        async fn create_service_account_key(
+            &self,
+            request: tonic::Request<super::CreateServiceAccountKeyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ServiceAccountKey>,
+            tonic::Status,
+        >;
+        /** Deletes a user-managed service account key. Requires
+ `iam.cbws.xyz/ServiceAccountKey/delete` on the key. System-managed keys
+ cannot be deleted.
+*/
+        async fn delete_service_account_key(
+            &self,
+            request: tonic::Request<super::DeleteServiceAccountKeyRequest>,
+        ) -> std::result::Result<tonic::Response<()>, tonic::Status>;
+        /** Gets the IAM policy of a service account. Requires
+ `iam.cbws.xyz/ServiceAccount/getIAMPolicy` on the service account.
+
+ The policy says who has access to the service account as a resource,
+ such as who may get tokens for it. It does not say what the service
+ account itself has access to. That is in the policies of the resources
+ it is granted on.
+
+ The `resource` is the service account's resource name,
+ `projects/{project}/serviceAccounts/{email}`.
+*/
+        async fn get_policy(
+            &self,
+            request: tonic::Request<super::super::policy::v1alpha1::GetPolicyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::policy::v1alpha1::Policy>,
+            tonic::Status,
+        >;
+        /** Replaces the IAM policy of a service account. Requires
+ `iam.cbws.xyz/ServiceAccount/setIAMPolicy` on the service account.
+
+ Use it to grant access to the service account as a resource, such as
+ the right to get tokens for it. To grant the service account access to
+ another resource, such as a project, set the policy of that resource.
+
+ The `resource` is the service account's resource name,
+ `projects/{project}/serviceAccounts/{email}`.
+*/
+        async fn set_policy(
+            &self,
+            request: tonic::Request<super::super::policy::v1alpha1::SetPolicyRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::policy::v1alpha1::Policy>,
+            tonic::Status,
+        >;
+    }
+    #[derive(Debug)]
+    pub struct IamServiceServer<T> {
+        inner: Arc<T>,
+        accept_compression_encodings: EnabledCompressionEncodings,
+        send_compression_encodings: EnabledCompressionEncodings,
+        max_decoding_message_size: Option<usize>,
+        max_encoding_message_size: Option<usize>,
+    }
+    impl<T> IamServiceServer<T> {
+        pub fn new(inner: T) -> Self {
+            Self::from_arc(Arc::new(inner))
+        }
+        pub fn from_arc(inner: Arc<T>) -> Self {
+            Self {
+                inner,
+                accept_compression_encodings: Default::default(),
+                send_compression_encodings: Default::default(),
+                max_decoding_message_size: None,
+                max_encoding_message_size: None,
+            }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> InterceptedService<Self, F>
+        where
+            F: tonic::service::Interceptor,
+        {
+            InterceptedService::new(Self::new(inner), interceptor)
+        }
+        /// Enable decompressing requests with the given encoding.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.accept_compression_encodings.enable(encoding);
+            self
+        }
+        /// Compress responses with the given encoding, if the client supports it.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.send_compression_encodings.enable(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.max_decoding_message_size = Some(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.max_encoding_message_size = Some(limit);
+            self
+        }
+    }
+    impl<T, B> tonic::codegen::Service<http::Request<B>> for IamServiceServer<T>
+    where
+        T: IamService,
+        B: Body + std::marker::Send + 'static,
+        B::Error: Into<StdError> + std::marker::Send + 'static,
+    {
+        type Response = http::Response<tonic::body::Body>;
+        type Error = std::convert::Infallible;
+        type Future = BoxFuture<Self::Response, Self::Error>;
+        fn poll_ready(
+            &mut self,
+            _cx: &mut Context<'_>,
+        ) -> Poll<std::result::Result<(), Self::Error>> {
+            Poll::Ready(Ok(()))
+        }
+        fn call(&mut self, req: http::Request<B>) -> Self::Future {
+            match req.uri().path() {
+                "/cbws.iam.v1alpha1.IAMService/ListServiceAccounts" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListServiceAccountsSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::ListServiceAccountsRequest>
+                    for ListServiceAccountsSvc<T> {
+                        type Response = super::ListServiceAccountsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListServiceAccountsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::list_service_accounts(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListServiceAccountsSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/GetServiceAccount" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetServiceAccountSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::GetServiceAccountRequest>
+                    for GetServiceAccountSvc<T> {
+                        type Response = super::ServiceAccount;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetServiceAccountRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::get_service_account(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetServiceAccountSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/CreateServiceAccount" => {
+                    #[allow(non_camel_case_types)]
+                    struct CreateServiceAccountSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::CreateServiceAccountRequest>
+                    for CreateServiceAccountSvc<T> {
+                        type Response = super::ServiceAccount;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::CreateServiceAccountRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::create_service_account(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = CreateServiceAccountSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccount" => {
+                    #[allow(non_camel_case_types)]
+                    struct DeleteServiceAccountSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::DeleteServiceAccountRequest>
+                    for DeleteServiceAccountSvc<T> {
+                        type Response = ();
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DeleteServiceAccountRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::delete_service_account(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DeleteServiceAccountSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/GenerateAccessToken" => {
+                    #[allow(non_camel_case_types)]
+                    struct GenerateAccessTokenSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::GenerateAccessTokenRequest>
+                    for GenerateAccessTokenSvc<T> {
+                        type Response = super::GenerateAccessTokenResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GenerateAccessTokenRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::generate_access_token(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GenerateAccessTokenSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/ListServiceAccountKeys" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListServiceAccountKeysSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::ListServiceAccountKeysRequest>
+                    for ListServiceAccountKeysSvc<T> {
+                        type Response = super::ListServiceAccountKeysResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListServiceAccountKeysRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::list_service_account_keys(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListServiceAccountKeysSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/GetServiceAccountKey" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetServiceAccountKeySvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::GetServiceAccountKeyRequest>
+                    for GetServiceAccountKeySvc<T> {
+                        type Response = super::ServiceAccountKey;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetServiceAccountKeyRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::get_service_account_key(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetServiceAccountKeySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/CreateServiceAccountKey" => {
+                    #[allow(non_camel_case_types)]
+                    struct CreateServiceAccountKeySvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::CreateServiceAccountKeyRequest>
+                    for CreateServiceAccountKeySvc<T> {
+                        type Response = super::ServiceAccountKey;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::CreateServiceAccountKeyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::create_service_account_key(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = CreateServiceAccountKeySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccountKey" => {
+                    #[allow(non_camel_case_types)]
+                    struct DeleteServiceAccountKeySvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::DeleteServiceAccountKeyRequest>
+                    for DeleteServiceAccountKeySvc<T> {
+                        type Response = ();
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::DeleteServiceAccountKeyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::delete_service_account_key(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DeleteServiceAccountKeySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/GetPolicy" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPolicySvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<
+                        super::super::policy::v1alpha1::GetPolicyRequest,
+                    > for GetPolicySvc<T> {
+                        type Response = super::super::policy::v1alpha1::Policy;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::super::policy::v1alpha1::GetPolicyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::get_policy(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPolicySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/SetPolicy" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetPolicySvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<
+                        super::super::policy::v1alpha1::SetPolicyRequest,
+                    > for SetPolicySvc<T> {
+                        type Response = super::super::policy::v1alpha1::Policy;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::super::policy::v1alpha1::SetPolicyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::set_policy(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetPolicySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                _ => {
+                    Box::pin(async move {
+                        let mut response = http::Response::new(
+                            tonic::body::Body::default(),
+                        );
+                        let headers = response.headers_mut();
+                        headers
+                            .insert(
+                                tonic::Status::GRPC_STATUS,
+                                (tonic::Code::Unimplemented as i32).into(),
+                            );
+                        headers
+                            .insert(
+                                http::header::CONTENT_TYPE,
+                                tonic::metadata::GRPC_CONTENT_TYPE,
+                            );
+                        Ok(response)
+                    })
+                }
+            }
+        }
+    }
+    impl<T> Clone for IamServiceServer<T> {
+        fn clone(&self) -> Self {
+            let inner = self.inner.clone();
+            Self {
+                inner,
+                accept_compression_encodings: self.accept_compression_encodings,
+                send_compression_encodings: self.send_compression_encodings,
+                max_decoding_message_size: self.max_decoding_message_size,
+                max_encoding_message_size: self.max_encoding_message_size,
+            }
+        }
+    }
+    /// Generated gRPC service name
+    pub const SERVICE_NAME: &str = "cbws.iam.v1alpha1.IAMService";
+    impl<T> tonic::server::NamedService for IamServiceServer<T> {
+        const NAME: &'static str = SERVICE_NAME;
+    }
+}
