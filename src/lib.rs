@@ -1,5 +1,12 @@
 // @generated
 pub mod cbws {
+    pub mod compute {
+        // @@protoc_insertion_point(attribute:cbws.compute.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/compute/v1alpha1/cbws.compute.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.compute.v1alpha1)
+        }
+    }
     pub mod iam {
         pub mod options {
             // @@protoc_insertion_point(attribute:cbws.iam.options.v1alpha1)
