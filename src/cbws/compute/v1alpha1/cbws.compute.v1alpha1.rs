@@ -199,11 +199,14 @@ const NAME: &'static str = "CreateMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.CreateMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.CreateMachineResponse".into() }}
 /// The metadata of a create machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CreateMachineMetadata {
     /// The state of the machine as the operation last saw it.
     #[prost(enumeration="machine::State", tag="4")]
     pub state: i32,
+    /// The machine being created.
+    #[prost(message, optional, tag="5")]
+    pub machine: ::core::option::Option<Machine>,
 }
 impl ::prost::Name for CreateMachineMetadata {
 const NAME: &'static str = "CreateMachineMetadata";
