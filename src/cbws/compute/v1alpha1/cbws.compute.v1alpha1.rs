@@ -168,6 +168,36 @@ impl ::prost::Name for GetMachineRequest {
 const NAME: &'static str = "GetMachineRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetMachineRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetMachineRequest".into() }}
+/// The request to open the console of a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RequestMachineConsoleRequest {
+    /// Required. The resource name of the machine, such as
+    /// `projects/my-project-123/machines/web-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for RequestMachineConsoleRequest {
+const NAME: &'static str = "RequestMachineConsoleRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.RequestMachineConsoleRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.RequestMachineConsoleRequest".into() }}
+/// The console of a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RequestMachineConsoleResponse {
+    /// The protocol of the console, such as `vnc`.
+    #[prost(string, tag="1")]
+    pub protocol: ::prost::alloc::string::String,
+    /// The kind of console client the URL opens, such as `novnc`.
+    #[prost(string, tag="2")]
+    pub r#type: ::prost::alloc::string::String,
+    /// The URL that opens the console in a browser. Treat it as a secret: it
+    /// gives access to the console of the machine.
+    #[prost(string, tag="3")]
+    pub url: ::prost::alloc::string::String,
+}
+impl ::prost::Name for RequestMachineConsoleResponse {
+const NAME: &'static str = "RequestMachineConsoleResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.RequestMachineConsoleResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.RequestMachineConsoleResponse".into() }}
 /// The request to create a machine.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CreateMachineRequest {
