@@ -326,6 +326,34 @@ impl ::prost::Name for ResetMachineMetadata {
 const NAME: &'static str = "ResetMachineMetadata";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResetMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResetMachineMetadata".into() }}
+/// The request to reinstall a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ReinstallMachineRequest {
+    /// Required. The resource name of the machine, such as
+    /// `projects/my-project-123/machines/web-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ReinstallMachineRequest {
+const NAME: &'static str = "ReinstallMachineRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ReinstallMachineRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ReinstallMachineRequest".into() }}
+/// The result of a reinstall machine operation.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ReinstallMachineResponse {
+}
+impl ::prost::Name for ReinstallMachineResponse {
+const NAME: &'static str = "ReinstallMachineResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ReinstallMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ReinstallMachineResponse".into() }}
+/// The metadata of a reinstall machine operation.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ReinstallMachineMetadata {
+}
+impl ::prost::Name for ReinstallMachineMetadata {
+const NAME: &'static str = "ReinstallMachineMetadata";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ReinstallMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ReinstallMachineMetadata".into() }}
 /// The request to delete a machine.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteMachineRequest {
