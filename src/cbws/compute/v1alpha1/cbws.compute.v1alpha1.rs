@@ -354,6 +354,40 @@ impl ::prost::Name for ReinstallMachineMetadata {
 const NAME: &'static str = "ReinstallMachineMetadata";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ReinstallMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ReinstallMachineMetadata".into() }}
+/// The request to resize a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ResizeMachineRequest {
+    /// Required. The resource name of the machine, such as
+    /// `projects/my-project-123/machines/web-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Required. The machine type to change to, such as
+    /// `zones/nl-ein-1/types/g4.2`, or `machineTypes/g4.2` for that type in the
+    /// machine's current zone. The type must be offered in the zone the machine
+    /// runs in. A resize to the machine's current type finishes without change.
+    #[prost(string, tag="2")]
+    pub r#type: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ResizeMachineRequest {
+const NAME: &'static str = "ResizeMachineRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResizeMachineRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResizeMachineRequest".into() }}
+/// The result of a resize machine operation.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ResizeMachineResponse {
+}
+impl ::prost::Name for ResizeMachineResponse {
+const NAME: &'static str = "ResizeMachineResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResizeMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResizeMachineResponse".into() }}
+/// The metadata of a resize machine operation.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ResizeMachineMetadata {
+}
+impl ::prost::Name for ResizeMachineMetadata {
+const NAME: &'static str = "ResizeMachineMetadata";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResizeMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResizeMachineMetadata".into() }}
 /// The request to delete a machine.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteMachineRequest {
