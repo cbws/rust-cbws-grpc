@@ -502,6 +502,24 @@ impl ::prost::Name for ListMachineTypesResponse {
 const NAME: &'static str = "ListMachineTypesResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListMachineTypesResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListMachineTypesResponse".into() }}
+/// The request to get a machine type.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetMachineTypeRequest {
+    /// Required. The resource name of the machine type, such as
+    /// `zones/nl-ein-1/types/g4.2`. `machineTypes/g4.2` names the type across
+    /// every zone that offers it.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Optional. The fields that take extra time to read and are wanted in the
+    /// response: only `stock_status`. Other fields are always returned. Without
+    /// a mask, `stock_status` is read.
+    #[prost(message, optional, tag="2")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for GetMachineTypeRequest {
+const NAME: &'static str = "GetMachineTypeRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetMachineTypeRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetMachineTypeRequest".into() }}
 /// The request to list images.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ListImagesRequest {
@@ -543,5 +561,20 @@ impl ::prost::Name for ListImagesResponse {
 const NAME: &'static str = "ListImagesResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListImagesResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListImagesResponse".into() }}
+/// The request to get an image.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetImageRequest {
+    /// Required. The resource name of the image, such as
+    /// `projects/my-project-123/images/my-image`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Optional. Ignored: every image field is always returned.
+    #[prost(message, optional, tag="2")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for GetImageRequest {
+const NAME: &'static str = "GetImageRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageRequest".into() }}
 include!("cbws.compute.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)

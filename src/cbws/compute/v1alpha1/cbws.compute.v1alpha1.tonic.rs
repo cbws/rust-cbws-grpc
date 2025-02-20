@@ -403,6 +403,32 @@ pub mod compute_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_machine_type(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetMachineTypeRequest>,
+        ) -> std::result::Result<tonic::Response<super::MachineType>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.compute.v1alpha1.ComputeService/GetMachineType",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.compute.v1alpha1.ComputeService",
+                        "GetMachineType",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn list_images(
             &mut self,
             request: impl tonic::IntoRequest<super::ListImagesRequest>,
@@ -426,6 +452,29 @@ pub mod compute_service_client {
             req.extensions_mut()
                 .insert(
                     GrpcMethod::new("cbws.compute.v1alpha1.ComputeService", "ListImages"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn get_image(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetImageRequest>,
+        ) -> std::result::Result<tonic::Response<super::Image>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.compute.v1alpha1.ComputeService/GetImage",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cbws.compute.v1alpha1.ComputeService", "GetImage"),
                 );
             self.inner.unary(req, path, codec).await
         }
@@ -518,6 +567,10 @@ pub mod compute_service_server {
             tonic::Response<super::ListMachineTypesResponse>,
             tonic::Status,
         >;
+        async fn get_machine_type(
+            &self,
+            request: tonic::Request<super::GetMachineTypeRequest>,
+        ) -> std::result::Result<tonic::Response<super::MachineType>, tonic::Status>;
         async fn list_images(
             &self,
             request: tonic::Request<super::ListImagesRequest>,
@@ -525,6 +578,10 @@ pub mod compute_service_server {
             tonic::Response<super::ListImagesResponse>,
             tonic::Status,
         >;
+        async fn get_image(
+            &self,
+            request: tonic::Request<super::GetImageRequest>,
+        ) -> std::result::Result<tonic::Response<super::Image>, tonic::Status>;
     }
     #[derive(Debug)]
     pub struct ComputeServiceServer<T> {
@@ -1103,6 +1160,52 @@ pub mod compute_service_server {
                     };
                     Box::pin(fut)
                 }
+                "/cbws.compute.v1alpha1.ComputeService/GetMachineType" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetMachineTypeSvc<T: ComputeService>(pub Arc<T>);
+                    impl<
+                        T: ComputeService,
+                    > tonic::server::UnaryService<super::GetMachineTypeRequest>
+                    for GetMachineTypeSvc<T> {
+                        type Response = super::MachineType;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetMachineTypeRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ComputeService>::get_machine_type(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetMachineTypeSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
                 "/cbws.compute.v1alpha1.ComputeService/ListImages" => {
                     #[allow(non_camel_case_types)]
                     struct ListImagesSvc<T: ComputeService>(pub Arc<T>);
@@ -1133,6 +1236,51 @@ pub mod compute_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListImagesSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.compute.v1alpha1.ComputeService/GetImage" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetImageSvc<T: ComputeService>(pub Arc<T>);
+                    impl<
+                        T: ComputeService,
+                    > tonic::server::UnaryService<super::GetImageRequest>
+                    for GetImageSvc<T> {
+                        type Response = super::Image;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetImageRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ComputeService>::get_image(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetImageSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
