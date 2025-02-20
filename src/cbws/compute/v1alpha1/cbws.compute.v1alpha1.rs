@@ -16,6 +16,12 @@ pub struct Machine {
     /// CBWS choose a zone that offers the type. Change it with ResizeMachine.
     #[prost(string, tag="3")]
     pub r#type: ::prost::alloc::string::String,
+    /// The image the machine is installed from. On create, give an image
+    /// family, such as `projects/my-project-123/families/ubuntu-2404-lts`, to
+    /// install the family's current image for the machine type, or a single
+    /// image, such as `projects/my-project-123/images/ubuntu-2404-lts-20260901`.
+    #[prost(string, tag="10")]
+    pub image: ::prost::alloc::string::String,
     /// The hostname the machine boots with. Defaults to the machine id.
     #[prost(string, tag="4")]
     pub hostname: ::prost::alloc::string::String,
@@ -107,6 +113,31 @@ impl ::prost::Name for Machine {
 const NAME: &'static str = "Machine";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Machine".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.Machine".into() }}
+/// A size of machine, offered in one or more zones.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct MachineType {
+    /// The resource name of the machine type, such as
+    /// `zones/nl-ein-1/types/g4.2`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// The zone the machine type is offered in, such as `nl-ein-1`.
+    #[prost(string, tag="3")]
+    pub zone: ::prost::alloc::string::String,
+    /// The number of virtual CPU cores of the machine.
+    #[prost(int32, tag="4")]
+    pub cpu: i32,
+    /// The memory of the machine, in MB.
+    #[prost(int32, tag="5")]
+    pub memory_mb: i32,
+    /// The size of the machine's local disk, in GB. The disk is not a volume:
+    /// it exists only as long as the machine does.
+    #[prost(int32, tag="6")]
+    pub ephemeral_disk_gb: i32,
+}
+impl ::prost::Name for MachineType {
+const NAME: &'static str = "MachineType";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.MachineType".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.MachineType".into() }}
 /// The request to list machines.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ListMachinesRequest {
@@ -408,30 +439,109 @@ impl ::prost::Name for DeleteMachineMetadata {
 const NAME: &'static str = "DeleteMachineMetadata";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.DeleteMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.DeleteMachineMetadata".into() }}
-/// A size of machine, offered in one or more zones.
+/// The request to list machine types.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct MachineType {
-    /// The resource name of the machine type, such as
-    /// `zones/nl-ein-1/types/g4.2`.
+pub struct ListMachineTypesRequest {
+    /// Required. The zone to list the machine types of, such as `zones/nl-ein-1`.
+    /// Use `zones/-` to list the machine types of every zone.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Optional. The maximum number of machine types to return. The service may
+    /// return fewer. Get further machine types by passing
+    /// [ListMachineTypesResponse.next_page_token][cbws.compute.v1alpha1.ListMachineTypesResponse.next_page_token]
+    /// in a subsequent request.
+    #[prost(int32, tag="2")]
+    pub page_size: i32,
+    /// Optional. The page token returned in an earlier
+    /// [ListMachineTypesResponse.next_page_token][cbws.compute.v1alpha1.ListMachineTypesResponse.next_page_token].
+    #[prost(string, tag="3")]
+    pub page_token: ::prost::alloc::string::String,
+    /// Optional. The fields that take extra time to read and are wanted in the
+    /// response: only `machine_types.stock_status`. Other fields are always
+    /// returned. Without a mask, `stock_status` is read.
+    #[prost(message, optional, tag="4")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for ListMachineTypesRequest {
+const NAME: &'static str = "ListMachineTypesRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListMachineTypesRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListMachineTypesRequest".into() }}
+/// The response to a request to list machine types.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListMachineTypesResponse {
+    /// The machine types in the zone.
+    #[prost(message, repeated, tag="1")]
+    pub machine_types: ::prost::alloc::vec::Vec<MachineType>,
+    /// To retrieve the next page of results, set
+    /// [ListMachineTypesRequest.page_token][cbws.compute.v1alpha1.ListMachineTypesRequest.page_token]
+    /// to this value. Empty on the last page.
+    #[prost(string, tag="2")]
+    pub next_page_token: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ListMachineTypesResponse {
+const NAME: &'static str = "ListMachineTypesResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListMachineTypesResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListMachineTypesResponse".into() }}
+/// The request to list images.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ListImagesRequest {
+    /// Required. The project to list the images of, such as
+    /// `projects/my-project-123`.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Optional. The maximum number of images to return. The service may return
+    /// fewer. Get further images by passing
+    /// [ListImagesResponse.next_page_token][cbws.compute.v1alpha1.ListImagesResponse.next_page_token]
+    /// in a subsequent request.
+    #[prost(int32, tag="2")]
+    pub page_size: i32,
+    /// Optional. The page token returned in an earlier
+    /// [ListImagesResponse.next_page_token][cbws.compute.v1alpha1.ListImagesResponse.next_page_token].
+    #[prost(string, tag="3")]
+    pub page_token: ::prost::alloc::string::String,
+    /// Optional. Ignored: every image field is always returned.
+    #[prost(message, optional, tag="4")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for ListImagesRequest {
+const NAME: &'static str = "ListImagesRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListImagesRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListImagesRequest".into() }}
+/// The response to a request to list images.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListImagesResponse {
+    /// The list of matching machines.
+    #[prost(message, repeated, tag="1")]
+    pub machine_types: ::prost::alloc::vec::Vec<MachineType>,
+    /// To retrieve the next page of results, set
+    /// [ListImagesRequest.page_token][cbws.compute.v1alpha1.ListImagesRequest.page_token]
+    /// to this value. Empty on the last page.
+    #[prost(string, tag="2")]
+    pub next_page_token: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ListImagesResponse {
+const NAME: &'static str = "ListImagesResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListImagesResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListImagesResponse".into() }}
+/// An operating system image that machines are installed from.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct Image {
+    /// The resource name of the image, such as
+    /// `projects/my-project-123/images/ubuntu-2404-lts-20260901`.
     #[prost(string, tag="1")]
     pub name: ::prost::alloc::string::String,
-    /// The zone the machine type is offered in, such as `nl-ein-1`.
+    /// The project that holds the image, such as `projects/my-project-123`.
+    #[prost(string, tag="2")]
+    pub parent: ::prost::alloc::string::String,
+    /// The family the image belongs to, such as
+    /// `projects/my-project-123/families/ubuntu-2404-lts`. Empty for an image in
+    /// no family.
     #[prost(string, tag="3")]
-    pub zone: ::prost::alloc::string::String,
-    /// The number of virtual CPU cores of the machine.
-    #[prost(int32, tag="4")]
-    pub cpu: i32,
-    /// The memory of the machine, in MB.
-    #[prost(int32, tag="5")]
-    pub memory_mb: i32,
-    /// The size of the machine's local disk, in GB. The disk is not a volume:
-    /// it exists only as long as the machine does.
-    #[prost(int32, tag="6")]
-    pub ephemeral_disk_gb: i32,
+    pub family: ::prost::alloc::string::String,
 }
-impl ::prost::Name for MachineType {
-const NAME: &'static str = "MachineType";
+impl ::prost::Name for Image {
+const NAME: &'static str = "Image";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
-fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.MachineType".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.MachineType".into() }}
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Image".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.Image".into() }}
 include!("cbws.compute.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)
