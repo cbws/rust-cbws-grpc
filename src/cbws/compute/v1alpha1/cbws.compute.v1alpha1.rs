@@ -384,6 +384,12 @@ pub struct ReinstallMachineRequest {
     /// `projects/my-project-123/machines/web-1`.
     #[prost(string, tag="1")]
     pub name: ::prost::alloc::string::String,
+    /// Required. The image to install: an image family, such as
+    /// `projects/my-project-123/families/ubuntu-2404-lts`, which installs the
+    /// family's current image for the machine's type, or a single image, such as
+    /// `projects/my-project-123/images/ubuntu-2404-lts-20260901`.
+    #[prost(string, tag="2")]
+    pub image: ::prost::alloc::string::String,
 }
 impl ::prost::Name for ReinstallMachineRequest {
 const NAME: &'static str = "ReinstallMachineRequest";
