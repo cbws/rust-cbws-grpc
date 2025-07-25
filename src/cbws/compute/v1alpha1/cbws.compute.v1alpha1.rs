@@ -153,6 +153,51 @@ pub struct MachineType {
     /// it exists only as long as the machine does.
     #[prost(int32, tag="6")]
     pub ephemeral_disk_gb: i32,
+    /// How many machines of this type can still be created. Unset when the
+    /// request's read mask leaves out `stock_status`.
+    #[prost(enumeration="machine_type::StockStatus", tag="7")]
+    pub stock_status: i32,
+}
+/// Nested message and enum types in `MachineType`.
+pub mod machine_type {
+    /// How many machines of a type can still be created.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[repr(i32)]
+    pub enum StockStatus {
+        /// The stock was not read or is not known.
+        Unspecified = 0,
+        /// Machines of this type are available.
+        InStock = 1,
+        /// Few machines of this type are available.
+        LowStock = 2,
+        /// No machines of this type are available, so a create or a resize to
+        /// this type can fail.
+        OutOfStock = 3,
+    }
+    impl StockStatus {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "STOCK_STATUS_UNSPECIFIED",
+                Self::InStock => "STOCK_STATUS_IN_STOCK",
+                Self::LowStock => "STOCK_STATUS_LOW_STOCK",
+                Self::OutOfStock => "STOCK_STATUS_OUT_OF_STOCK",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "STOCK_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+                "STOCK_STATUS_IN_STOCK" => Some(Self::InStock),
+                "STOCK_STATUS_LOW_STOCK" => Some(Self::LowStock),
+                "STOCK_STATUS_OUT_OF_STOCK" => Some(Self::OutOfStock),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for MachineType {
 const NAME: &'static str = "MachineType";
