@@ -44,6 +44,13 @@ pub mod cbws {
             }
         }
     }
+    pub mod vpc {
+        // @@protoc_insertion_point(attribute:cbws.vpc.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/vpc/v1alpha1/cbws.vpc.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.vpc.v1alpha1)
+        }
+    }
 }
 pub mod google {
     // @@protoc_insertion_point(attribute:google.api)
