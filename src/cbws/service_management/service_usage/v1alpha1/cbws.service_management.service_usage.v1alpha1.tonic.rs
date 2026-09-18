@@ -90,13 +90,6 @@ pub mod service_usage_service_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
-        /** Lists the services of a project. Requires
- `serviceusage.cbws.xyz/Service/list` on the project.
-
- The list holds every service that is enabled in the project, and every
- service the caller has `servicemanagement.cbws.xyz/Service/bind` on,
- with its state. So the list can differ between callers.
-*/
         pub async fn list_services(
             &mut self,
             request: impl tonic::IntoRequest<super::ListServicesRequest>,
@@ -226,13 +219,6 @@ pub mod service_usage_service_server {
     /// Generated trait containing gRPC methods that should be implemented for use with ServiceUsageServiceServer.
     #[async_trait]
     pub trait ServiceUsageService: std::marker::Send + std::marker::Sync + 'static {
-        /** Lists the services of a project. Requires
- `serviceusage.cbws.xyz/Service/list` on the project.
-
- The list holds every service that is enabled in the project, and every
- service the caller has `servicemanagement.cbws.xyz/Service/bind` on,
- with its state. So the list can differ between callers.
-*/
         async fn list_services(
             &self,
             request: tonic::Request<super::ListServicesRequest>,

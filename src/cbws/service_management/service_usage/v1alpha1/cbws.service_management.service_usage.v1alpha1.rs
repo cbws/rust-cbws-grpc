@@ -132,6 +132,14 @@ pub struct DisableServiceRequest {
     /// `projects/my-project/services/logging.cbws.xyz`.
     #[prost(string, tag="1")]
     pub name: ::prost::alloc::string::String,
+    /// Optional. Whether to also disable the enabled services that depend on
+    /// this one. They are disabled first.
+    ///
+    /// If false and such services exist, the call fails with
+    /// FAILED_PRECONDITION. The error names each dependent service in a
+    /// `PreconditionFailure` violation of type `DEPENDENT_SERVICE_ENABLED`.
+    #[prost(bool, tag="2")]
+    pub disable_dependent_services: bool,
 }
 impl ::prost::Name for DisableServiceRequest {
 const NAME: &'static str = "DisableServiceRequest";
