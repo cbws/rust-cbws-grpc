@@ -127,8 +127,6 @@ pub mod vpc_service_client {
                 .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "ListVpcs"));
             self.inner.unary(req, path, codec).await
         }
-        /** Gets a VPC. Requires `vpc.cbws.cloud/Vpc/get` on the VPC.
-*/
         pub async fn get_vpc(
             &mut self,
             request: impl tonic::IntoRequest<super::GetVpcRequest>,
@@ -269,6 +267,56 @@ pub mod vpc_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        /** Lists the subnets of a private network. Requires
+ `vpc.cbws.cloud/Subnet/list` on the private network.
+*/
+        pub async fn list_subnets(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListSubnetsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListSubnetsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/ListSubnets",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "ListSubnets"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Gets a subnet. Requires `vpc.cbws.cloud/Subnet/get` on the subnet.
+*/
+        pub async fn get_subnet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetSubnetRequest>,
+        ) -> std::result::Result<tonic::Response<super::Subnet>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/GetSubnet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "GetSubnet"));
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -291,8 +339,6 @@ pub mod vpc_service_server {
             tonic::Response<super::ListVpcsResponse>,
             tonic::Status,
         >;
-        /** Gets a VPC. Requires `vpc.cbws.cloud/Vpc/get` on the VPC.
-*/
         async fn get_vpc(
             &self,
             request: tonic::Request<super::GetVpcRequest>,
@@ -336,6 +382,22 @@ pub mod vpc_service_server {
             tonic::Response<super::super::super::super::google::longrunning::Operation>,
             tonic::Status,
         >;
+        /** Lists the subnets of a private network. Requires
+ `vpc.cbws.cloud/Subnet/list` on the private network.
+*/
+        async fn list_subnets(
+            &self,
+            request: tonic::Request<super::ListSubnetsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListSubnetsResponse>,
+            tonic::Status,
+        >;
+        /** Gets a subnet. Requires `vpc.cbws.cloud/Subnet/get` on the subnet.
+*/
+        async fn get_subnet(
+            &self,
+            request: tonic::Request<super::GetSubnetRequest>,
+        ) -> std::result::Result<tonic::Response<super::Subnet>, tonic::Status>;
     }
     /** Manages VPCs, the private networks and subnets inside them, and ports on
  those networks.
@@ -682,6 +744,96 @@ pub mod vpc_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = DeletePrivateNetworkSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/ListSubnets" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListSubnetsSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::ListSubnetsRequest>
+                    for ListSubnetsSvc<T> {
+                        type Response = super::ListSubnetsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListSubnetsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::list_subnets(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListSubnetsSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/GetSubnet" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetSubnetSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::GetSubnetRequest>
+                    for GetSubnetSvc<T> {
+                        type Response = super::Subnet;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetSubnetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::get_subnet(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetSubnetSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

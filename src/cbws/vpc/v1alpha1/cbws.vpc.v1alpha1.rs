@@ -86,6 +86,98 @@ impl ::prost::Name for DeletePrivateNetworkMetadata {
 const NAME: &'static str = "DeletePrivateNetworkMetadata";
 const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.DeletePrivateNetworkMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.DeletePrivateNetworkMetadata".into() }}
+/// A subnet: an IPv4 or IPv6 prefix on a private network, from which machines
+/// on that network get their addresses.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct Subnet {
+    /// The resource name of the subnet, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1/subnets/subnet-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// The private network the subnet belongs to, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`.
+    #[prost(string, tag="2")]
+    pub parent: ::prost::alloc::string::String,
+    /// The prefix of the subnet in CIDR notation, such as `10.0.0.0/24` or
+    /// `2001:db8::/64`. Required on create.
+    ///
+    /// Host bits are cleared, so `10.0.0.5/24` becomes `10.0.0.0/24`. A `/32`
+    /// or `/128` prefix is refused. The prefix must not overlap any other
+    /// subnet in the same VPC.
+    /// buf:lint:ignore FIELD_SAME_TYPE
+    #[prost(string, tag="3")]
+    pub prefix: ::prost::alloc::string::String,
+    /// The gateway address of the subnet: always the first address after the
+    /// network address, so `10.0.0.0/24` gives `10.0.0.1` and `2001:db8::/64`
+    /// gives `2001:db8::1`. It is set by the service.
+    #[prost(string, tag="4")]
+    pub gateway: ::prost::alloc::string::String,
+}
+impl ::prost::Name for Subnet {
+const NAME: &'static str = "Subnet";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.Subnet".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.Subnet".into() }}
+/// The subnet list request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ListSubnetsRequest {
+    /// Required. The private network to list the subnets of, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Optional. The maximum number of subnets to return, at most 25. Zero or a
+    /// larger value means the default of 10.
+    #[prost(int32, tag="2")]
+    pub page_size: i32,
+    /// Optional. The
+    /// [next_page_token][cbws.vpc.v1alpha1.ListSubnetsResponse.next_page_token]
+    /// of a previous response, to get the next page.
+    #[prost(string, tag="3")]
+    pub page_token: ::prost::alloc::string::String,
+    /// Optional. The fields to return. Without a mask, every field is returned.
+    ///
+    /// `prefix` and `gateway` are the slow fields to look up. A mask that names
+    /// neither `prefix` nor `gateway` (or `subnets.prefix` or
+    /// `subnets.gateway`) leaves both empty, which makes the call faster when
+    /// you only need the subnet names.
+    #[prost(message, optional, tag="4")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for ListSubnetsRequest {
+const NAME: &'static str = "ListSubnetsRequest";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.ListSubnetsRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.ListSubnetsRequest".into() }}
+/// The subnet list response.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListSubnetsResponse {
+    /// The subnets of the private network.
+    #[prost(message, repeated, tag="1")]
+    pub subnets: ::prost::alloc::vec::Vec<Subnet>,
+    /// The token to get the next page with, by setting it as
+    /// [page_token][cbws.vpc.v1alpha1.ListSubnetsRequest.page_token]. Empty on
+    /// the last page.
+    #[prost(string, tag="2")]
+    pub next_page_token: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ListSubnetsResponse {
+const NAME: &'static str = "ListSubnetsResponse";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.ListSubnetsResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.ListSubnetsResponse".into() }}
+/// The subnet get request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetSubnetRequest {
+    /// Required. The resource name of the subnet, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1/subnets/subnet-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Optional. The fields to return, as for
+    /// [ListSubnetsRequest.read_mask][cbws.vpc.v1alpha1.ListSubnetsRequest.read_mask].
+    #[prost(message, optional, tag="2")]
+    pub read_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for GetSubnetRequest {
+const NAME: &'static str = "GetSubnetRequest";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.GetSubnetRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.GetSubnetRequest".into() }}
 /// A VPC: an isolated network for a project. It spans every zone, and holds
 /// the private networks that machines attach to. Subnet prefixes are unique
 /// within a VPC.
@@ -172,36 +264,5 @@ impl ::prost::Name for DeleteVpcMetadata {
 const NAME: &'static str = "DeleteVpcMetadata";
 const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.DeleteVpcMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.DeleteVpcMetadata".into() }}
-/// A subnet: an IPv4 or IPv6 prefix on a private network, from which machines
-/// on that network get their addresses.
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct Subnet {
-    /// The resource name of the subnet, such as
-    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1/subnets/subnet-1`.
-    #[prost(string, tag="1")]
-    pub name: ::prost::alloc::string::String,
-    /// The private network the subnet belongs to, such as
-    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`.
-    #[prost(string, tag="2")]
-    pub parent: ::prost::alloc::string::String,
-    /// The prefix of the subnet in CIDR notation, such as `10.0.0.0/24` or
-    /// `2001:db8::/64`. Required on create.
-    ///
-    /// Host bits are cleared, so `10.0.0.5/24` becomes `10.0.0.0/24`. A `/32`
-    /// or `/128` prefix is refused. The prefix must not overlap any other
-    /// subnet in the same VPC.
-    /// buf:lint:ignore FIELD_SAME_TYPE
-    #[prost(string, tag="3")]
-    pub prefix: ::prost::alloc::string::String,
-    /// The gateway address of the subnet: always the first address after the
-    /// network address, so `10.0.0.0/24` gives `10.0.0.1` and `2001:db8::/64`
-    /// gives `2001:db8::1`. It is set by the service.
-    #[prost(string, tag="4")]
-    pub gateway: ::prost::alloc::string::String,
-}
-impl ::prost::Name for Subnet {
-const NAME: &'static str = "Subnet";
-const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
-fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.Subnet".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.Subnet".into() }}
 include!("cbws.vpc.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)
