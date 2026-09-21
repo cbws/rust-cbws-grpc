@@ -127,6 +127,8 @@ pub mod vpc_service_client {
                 .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "ListVpcs"));
             self.inner.unary(req, path, codec).await
         }
+        /** Gets a VPC. Requires `vpc.cbws.cloud/Vpc/get` on the VPC.
+*/
         pub async fn get_vpc(
             &mut self,
             request: impl tonic::IntoRequest<super::GetVpcRequest>,
@@ -317,6 +319,61 @@ pub mod vpc_service_client {
                 .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "GetSubnet"));
             self.inner.unary(req, path, codec).await
         }
+        /** Creates a subnet in a private network, with a prefix you choose.
+ Requires `vpc.cbws.cloud/Subnet/create` on the private network. The new
+ subnet, with its gateway, is in the operation's metadata.
+*/
+        pub async fn create_subnet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::CreateSubnetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::super::google::longrunning::Operation>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/CreateSubnet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "CreateSubnet"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Deletes a subnet and frees its prefix. Requires
+ `vpc.cbws.cloud/Subnet/delete` on the subnet.
+*/
+        pub async fn delete_subnet(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteSubnetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::super::google::longrunning::Operation>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/DeleteSubnet",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "DeleteSubnet"));
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -339,6 +396,8 @@ pub mod vpc_service_server {
             tonic::Response<super::ListVpcsResponse>,
             tonic::Status,
         >;
+        /** Gets a VPC. Requires `vpc.cbws.cloud/Vpc/get` on the VPC.
+*/
         async fn get_vpc(
             &self,
             request: tonic::Request<super::GetVpcRequest>,
@@ -398,6 +457,27 @@ pub mod vpc_service_server {
             &self,
             request: tonic::Request<super::GetSubnetRequest>,
         ) -> std::result::Result<tonic::Response<super::Subnet>, tonic::Status>;
+        /** Creates a subnet in a private network, with a prefix you choose.
+ Requires `vpc.cbws.cloud/Subnet/create` on the private network. The new
+ subnet, with its gateway, is in the operation's metadata.
+*/
+        async fn create_subnet(
+            &self,
+            request: tonic::Request<super::CreateSubnetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::super::google::longrunning::Operation>,
+            tonic::Status,
+        >;
+        /** Deletes a subnet and frees its prefix. Requires
+ `vpc.cbws.cloud/Subnet/delete` on the subnet.
+*/
+        async fn delete_subnet(
+            &self,
+            request: tonic::Request<super::DeleteSubnetRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::super::google::longrunning::Operation>,
+            tonic::Status,
+        >;
     }
     /** Manages VPCs, the private networks and subnets inside them, and ports on
  those networks.
@@ -834,6 +914,96 @@ pub mod vpc_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetSubnetSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/CreateSubnet" => {
+                    #[allow(non_camel_case_types)]
+                    struct CreateSubnetSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::CreateSubnetRequest>
+                    for CreateSubnetSvc<T> {
+                        type Response = super::super::super::super::google::longrunning::Operation;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::CreateSubnetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::create_subnet(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = CreateSubnetSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/DeleteSubnet" => {
+                    #[allow(non_camel_case_types)]
+                    struct DeleteSubnetSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::DeleteSubnetRequest>
+                    for DeleteSubnetSvc<T> {
+                        type Response = super::super::super::super::google::longrunning::Operation;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::DeleteSubnetRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::delete_subnet(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DeleteSubnetSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

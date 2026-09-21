@@ -182,6 +182,75 @@ impl ::prost::Name for GetSubnetRequest {
 const NAME: &'static str = "GetSubnetRequest";
 const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.GetSubnetRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.GetSubnetRequest".into() }}
+/// The subnet create request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateSubnetRequest {
+    /// Required. The private network to create the subnet in, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Required. The ID of the subnet, which becomes the last segment of its
+    /// resource name, such as `subnet-1`. It may hold letters, digits and
+    /// hyphens, and must not end with a hyphen.
+    #[prost(string, tag="2")]
+    pub subnet_id: ::prost::alloc::string::String,
+    /// Required. The subnet to create. Only `prefix` is read, and it is
+    /// required. The gateway is derived from the prefix.
+    #[prost(message, optional, tag="3")]
+    pub subnet: ::core::option::Option<Subnet>,
+}
+impl ::prost::Name for CreateSubnetRequest {
+const NAME: &'static str = "CreateSubnetRequest";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.CreateSubnetRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.CreateSubnetRequest".into() }}
+/// The response of a subnet create operation. It has no fields: the subnet is
+/// in the operation's [metadata][cbws.vpc.v1alpha1.CreateSubnetMetadata].
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateSubnetResponse {
+}
+impl ::prost::Name for CreateSubnetResponse {
+const NAME: &'static str = "CreateSubnetResponse";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.CreateSubnetResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.CreateSubnetResponse".into() }}
+/// The metadata of a subnet create operation.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateSubnetMetadata {
+    /// The created subnet, with its prefix and gateway.
+    #[prost(message, optional, tag="1")]
+    pub subnet: ::core::option::Option<Subnet>,
+}
+impl ::prost::Name for CreateSubnetMetadata {
+const NAME: &'static str = "CreateSubnetMetadata";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.CreateSubnetMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.CreateSubnetMetadata".into() }}
+/// The subnet delete request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteSubnetRequest {
+    /// Required. The resource name of the subnet, such as
+    /// `projects/my-project/vpcs/default/privateNetworks/nl-ein-1/subnets/subnet-1`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for DeleteSubnetRequest {
+const NAME: &'static str = "DeleteSubnetRequest";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.DeleteSubnetRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.DeleteSubnetRequest".into() }}
+/// The response of a subnet delete operation. It has no fields.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteSubnetResponse {
+}
+impl ::prost::Name for DeleteSubnetResponse {
+const NAME: &'static str = "DeleteSubnetResponse";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.DeleteSubnetResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.DeleteSubnetResponse".into() }}
+/// The metadata of a subnet delete operation. It has no fields.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteSubnetMetadata {
+}
+impl ::prost::Name for DeleteSubnetMetadata {
+const NAME: &'static str = "DeleteSubnetMetadata";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.DeleteSubnetMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.DeleteSubnetMetadata".into() }}
 /// A VPC: an isolated network for a project. It spans every zone, and holds
 /// the private networks that machines attach to. Subnet prefixes are unique
 /// within a VPC.
