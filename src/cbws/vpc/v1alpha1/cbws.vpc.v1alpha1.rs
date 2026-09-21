@@ -12,6 +12,10 @@ pub struct PrivateNetwork {
     /// `projects/my-project/vpcs/default`.
     #[prost(string, tag="2")]
     pub parent: ::prost::alloc::string::String,
+    /// The zone of the private network, such as `nl-ein-1` or `nl-ein-2`.
+    /// buf:lint:ignore FIELD_SAME_JSON_NAME
+    #[prost(string, tag="3")]
+    pub zone: ::prost::alloc::string::String,
 }
 impl ::prost::Name for PrivateNetwork {
 const NAME: &'static str = "PrivateNetwork";
