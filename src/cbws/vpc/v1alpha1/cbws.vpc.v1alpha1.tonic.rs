@@ -374,6 +374,58 @@ pub mod vpc_service_client {
                 .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "DeleteSubnet"));
             self.inner.unary(req, path, codec).await
         }
+        /** Lists ports, either the ports a project holds or the ports on a private
+ network. See
+ [ListPortsRequest.parent][cbws.vpc.v1alpha1.ListPortsRequest.parent].
+*/
+        pub async fn list_ports(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListPortsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPortsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/ListPorts",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "ListPorts"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Gets a port. Requires `vpc.cbws.cloud/Port/get` on the port, or on the
+ private network it is attached to.
+*/
+        pub async fn get_port(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetPortRequest>,
+        ) -> std::result::Result<tonic::Response<super::Port>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/GetPort",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "GetPort"));
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -478,6 +530,24 @@ pub mod vpc_service_server {
             tonic::Response<super::super::super::super::google::longrunning::Operation>,
             tonic::Status,
         >;
+        /** Lists ports, either the ports a project holds or the ports on a private
+ network. See
+ [ListPortsRequest.parent][cbws.vpc.v1alpha1.ListPortsRequest.parent].
+*/
+        async fn list_ports(
+            &self,
+            request: tonic::Request<super::ListPortsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPortsResponse>,
+            tonic::Status,
+        >;
+        /** Gets a port. Requires `vpc.cbws.cloud/Port/get` on the port, or on the
+ private network it is attached to.
+*/
+        async fn get_port(
+            &self,
+            request: tonic::Request<super::GetPortRequest>,
+        ) -> std::result::Result<tonic::Response<super::Port>, tonic::Status>;
     }
     /** Manages VPCs, the private networks and subnets inside them, and ports on
  those networks.
@@ -1004,6 +1074,96 @@ pub mod vpc_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = DeleteSubnetSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/ListPorts" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListPortsSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::ListPortsRequest>
+                    for ListPortsSvc<T> {
+                        type Response = super::ListPortsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListPortsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::list_ports(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListPortsSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/GetPort" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPortSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<super::GetPortRequest>
+                    for GetPortSvc<T> {
+                        type Response = super::Port;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetPortRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::get_port(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPortSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
