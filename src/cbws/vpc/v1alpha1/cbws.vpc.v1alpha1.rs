@@ -21,6 +21,11 @@ pub struct Port {
     /// not necessarily the project that owns the private network.
     #[prost(string, tag="2")]
     pub parent: ::prost::alloc::string::String,
+    /// The private network the port is on, such as
+    /// `projects/other-project/vpcs/default/privateNetworks/shared`. It may
+    /// belong to another project.
+    #[prost(string, tag="9")]
+    pub private_network: ::prost::alloc::string::String,
     /// The full resource name of what holds the port, such as
     /// `//compute.cbws.cloud/projects/my-project/machines/vm-1`.
     ///
