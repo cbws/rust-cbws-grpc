@@ -426,6 +426,109 @@ pub mod vpc_service_client {
                 .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "GetPort"));
             self.inner.unary(req, path, codec).await
         }
+        /** Gets the IAM policy of a VPC or a private network. Requires
+ `vpc.cbws.cloud/Vpc/getIAMPolicy` on the VPC, or
+ `vpc.cbws.cloud/PrivateNetwork/getIAMPolicy` on the private network.
+
+ The `resource` is the resource name of a VPC, such as
+ `projects/my-project/vpcs/default`, or of a private network, such as
+ `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`. A binding on
+ a VPC applies to every private network in it. A binding on a private
+ network applies to that network only, so a network can be shared with
+ other projects without sharing the rest of its VPC.
+*/
+        pub async fn get_policy(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::super::iam::policy::v1alpha1::GetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::iam::policy::v1alpha1::Policy>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/GetPolicy",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "GetPolicy"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Replaces the IAM policy of a VPC or a private network. Requires
+ `vpc.cbws.cloud/Vpc/setIAMPolicy` on the VPC, or
+ `vpc.cbws.cloud/PrivateNetwork/setIAMPolicy` on the private network. The
+ accepted resources are the same as for
+ [GetPolicy][cbws.vpc.v1alpha1.VpcService.GetPolicy].
+*/
+        pub async fn set_policy(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::super::iam::policy::v1alpha1::SetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::iam::policy::v1alpha1::Policy>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/SetPolicy",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "SetPolicy"));
+            self.inner.unary(req, path, codec).await
+        }
+        /** Returns which of the given permissions the caller has on a VPC or a
+ private network. The accepted resources are the same as for
+ [GetPolicy][cbws.vpc.v1alpha1.VpcService.GetPolicy].
+*/
+        pub async fn test_permissions(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::super::iam::policy::v1alpha1::TestPermissionsRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<
+                super::super::super::iam::policy::v1alpha1::TestPermissionsResponse,
+            >,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.vpc.v1alpha1.VpcService/TestPermissions",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cbws.vpc.v1alpha1.VpcService", "TestPermissions"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -548,6 +651,56 @@ pub mod vpc_service_server {
             &self,
             request: tonic::Request<super::GetPortRequest>,
         ) -> std::result::Result<tonic::Response<super::Port>, tonic::Status>;
+        /** Gets the IAM policy of a VPC or a private network. Requires
+ `vpc.cbws.cloud/Vpc/getIAMPolicy` on the VPC, or
+ `vpc.cbws.cloud/PrivateNetwork/getIAMPolicy` on the private network.
+
+ The `resource` is the resource name of a VPC, such as
+ `projects/my-project/vpcs/default`, or of a private network, such as
+ `projects/my-project/vpcs/default/privateNetworks/nl-ein-1`. A binding on
+ a VPC applies to every private network in it. A binding on a private
+ network applies to that network only, so a network can be shared with
+ other projects without sharing the rest of its VPC.
+*/
+        async fn get_policy(
+            &self,
+            request: tonic::Request<
+                super::super::super::iam::policy::v1alpha1::GetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::iam::policy::v1alpha1::Policy>,
+            tonic::Status,
+        >;
+        /** Replaces the IAM policy of a VPC or a private network. Requires
+ `vpc.cbws.cloud/Vpc/setIAMPolicy` on the VPC, or
+ `vpc.cbws.cloud/PrivateNetwork/setIAMPolicy` on the private network. The
+ accepted resources are the same as for
+ [GetPolicy][cbws.vpc.v1alpha1.VpcService.GetPolicy].
+*/
+        async fn set_policy(
+            &self,
+            request: tonic::Request<
+                super::super::super::iam::policy::v1alpha1::SetPolicyRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::super::iam::policy::v1alpha1::Policy>,
+            tonic::Status,
+        >;
+        /** Returns which of the given permissions the caller has on a VPC or a
+ private network. The accepted resources are the same as for
+ [GetPolicy][cbws.vpc.v1alpha1.VpcService.GetPolicy].
+*/
+        async fn test_permissions(
+            &self,
+            request: tonic::Request<
+                super::super::super::iam::policy::v1alpha1::TestPermissionsRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<
+                super::super::super::iam::policy::v1alpha1::TestPermissionsResponse,
+            >,
+            tonic::Status,
+        >;
     }
     /** Manages VPCs, the private networks and subnets inside them, and ports on
  those networks.
@@ -1164,6 +1317,150 @@ pub mod vpc_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetPortSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/GetPolicy" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetPolicySvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<
+                        super::super::super::iam::policy::v1alpha1::GetPolicyRequest,
+                    > for GetPolicySvc<T> {
+                        type Response = super::super::super::iam::policy::v1alpha1::Policy;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::super::super::iam::policy::v1alpha1::GetPolicyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::get_policy(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetPolicySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/SetPolicy" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetPolicySvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<
+                        super::super::super::iam::policy::v1alpha1::SetPolicyRequest,
+                    > for SetPolicySvc<T> {
+                        type Response = super::super::super::iam::policy::v1alpha1::Policy;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::super::super::iam::policy::v1alpha1::SetPolicyRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::set_policy(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetPolicySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.vpc.v1alpha1.VpcService/TestPermissions" => {
+                    #[allow(non_camel_case_types)]
+                    struct TestPermissionsSvc<T: VpcService>(pub Arc<T>);
+                    impl<
+                        T: VpcService,
+                    > tonic::server::UnaryService<
+                        super::super::super::iam::policy::v1alpha1::TestPermissionsRequest,
+                    > for TestPermissionsSvc<T> {
+                        type Response = super::super::super::iam::policy::v1alpha1::TestPermissionsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::super::super::iam::policy::v1alpha1::TestPermissionsRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as VpcService>::test_permissions(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = TestPermissionsSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
