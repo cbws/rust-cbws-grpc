@@ -48,6 +48,11 @@ pub struct Machine {
     /// The IPv4 address the machine holds. Empty on a machine with no IPv4 address.
     #[prost(string, tag="7")]
     pub address: ::prost::alloc::string::String,
+    /// The IPv6 address the machine holds, the counterpart of
+    /// [address][cbws.compute.v1alpha1.Machine.address]. Empty on a machine with no IPv6
+    /// address, which is normal on a network with no IPv6 subnet.
+    #[prost(string, tag="17")]
+    pub ipv6_address: ::prost::alloc::string::String,
     /// Public keys installed for the image's default user when the machine first boots.
     ///
     /// Accepted on create and never returned, so a machine read back always reports this
