@@ -50,6 +50,19 @@ pub struct Port {
     /// has no IPv6 address.
     #[prost(string, tag="6")]
     pub ipv6_address: ::prost::alloc::string::String,
+    /// The subnet [ipv4_address][cbws.vpc.v1alpha1.Port.ipv4_address] is from,
+    /// with what is needed to configure the address. Unset when the port has
+    /// no IPv4 address.
+    ///
+    /// It is on the port so that the address can be configured from the port
+    /// alone, without access to the private network's subnets.
+    #[prost(message, optional, tag="10")]
+    pub ipv4_subnet: ::core::option::Option<port::AddressSubnet>,
+    /// The subnet [ipv6_address][cbws.vpc.v1alpha1.Port.ipv6_address] is from,
+    /// on the same terms as [ipv4_subnet][cbws.vpc.v1alpha1.Port.ipv4_subnet].
+    /// Unset when the port has no IPv6 address.
+    #[prost(message, optional, tag="11")]
+    pub ipv6_subnet: ::core::option::Option<port::AddressSubnet>,
     /// The MAC address of the port, in lowercase with colons, such as
     /// `02:00:5e:10:00:01`. It does not change for the life of the port.
     #[prost(string, tag="7")]
@@ -61,6 +74,32 @@ pub struct Port {
 }
 /// Nested message and enum types in `Port`.
 pub mod port {
+    /// The subnet one of the port's addresses is from.
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct AddressSubnet {
+        /// The resource name of the subnet, such as
+        /// `projects/other-project/vpcs/default/privateNetworks/shared/subnets/subnet-1`.
+        /// It gives no access to the subnet itself.
+        #[prost(string, tag="1")]
+        pub subnet: ::prost::alloc::string::String,
+        /// The prefix of the subnet in CIDR notation, such as
+        /// `198.51.100.0/26`. Configure the address with this prefix length.
+        /// Every address in the prefix is on-link.
+        #[prost(string, tag="2")]
+        pub prefix: ::prost::alloc::string::String,
+        /// The gateway of the subnet, such as `198.51.100.1`. Point the
+        /// default route for the address's family here.
+        ///
+        /// Empty when the subnet has no gateway. The address then has only its
+        /// on-link prefix. Do not pick a gateway of your own, because any
+        /// other address on the network may belong to someone else.
+        #[prost(string, tag="3")]
+        pub gateway: ::prost::alloc::string::String,
+    }
+impl ::prost::Name for AddressSubnet {
+const NAME: &'static str = "AddressSubnet";
+const PACKAGE: &'static str = "cbws.vpc.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.vpc.v1alpha1.Port.AddressSubnet".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.vpc.v1alpha1.Port.AddressSubnet".into() }}
     /// An IP family.
     #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
     #[repr(i32)]
