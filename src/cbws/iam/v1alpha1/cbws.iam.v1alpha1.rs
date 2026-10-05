@@ -368,5 +368,72 @@ impl ::prost::Name for GenerateAccessTokenResponse {
 const NAME: &'static str = "GenerateAccessTokenResponse";
 const PACKAGE: &'static str = "cbws.iam.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.GenerateAccessTokenResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.GenerateAccessTokenResponse".into() }}
+/// The JWT signing request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SignJwtRequest {
+    /// Required. The resource name of the service account, in the form
+    /// `projects/{project}/serviceAccounts/{email}`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Required. The JWT claims set to sign, as a serialized JSON object.
+    ///
+    /// `iss` and `sub` are set to the service account's email address; a
+    /// payload that sets either to a different value is rejected. `exp`, if
+    /// present, must be an integer timestamp that is not in the past and no
+    /// more than one hour in the future; if absent, it is set to one hour after
+    /// signing. `iat` is set to the time of signing if absent.
+    #[prost(string, tag="5")]
+    pub payload: ::prost::alloc::string::String,
+}
+impl ::prost::Name for SignJwtRequest {
+const NAME: &'static str = "SignJwtRequest";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.SignJwtRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.SignJwtRequest".into() }}
+/// The JWT signing response.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SignJwtResponse {
+    /// The ID of the key used to sign the JWT. It is also the JWT's `kid`
+    /// header, and identifies the key in the service account's published key
+    /// set.
+    #[prost(string, tag="1")]
+    pub key_id: ::prost::alloc::string::String,
+    /// The signed JWT, in compact serialization.
+    #[prost(string, tag="2")]
+    pub signed_jwt: ::prost::alloc::string::String,
+}
+impl ::prost::Name for SignJwtResponse {
+const NAME: &'static str = "SignJwtResponse";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.SignJwtResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.SignJwtResponse".into() }}
+/// The blob signing request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SignBlobRequest {
+    /// Required. The resource name of the service account, in the form
+    /// `projects/{project}/serviceAccounts/{email}`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Required. The bytes to sign. It must not be empty.
+    #[prost(bytes="vec", tag="5")]
+    pub payload: ::prost::alloc::vec::Vec<u8>,
+}
+impl ::prost::Name for SignBlobRequest {
+const NAME: &'static str = "SignBlobRequest";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.SignBlobRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.SignBlobRequest".into() }}
+/// The blob signing response.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SignBlobResponse {
+    /// The ID of the key used to sign the blob, identifying it in the service
+    /// account's published key set.
+    #[prost(string, tag="1")]
+    pub key_id: ::prost::alloc::string::String,
+    /// The RSASSA-PKCS1-v1_5 signature over the SHA-256 digest of the payload.
+    #[prost(bytes="vec", tag="4")]
+    pub signed_blob: ::prost::alloc::vec::Vec<u8>,
+}
+impl ::prost::Name for SignBlobResponse {
+const NAME: &'static str = "SignBlobResponse";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.SignBlobResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.SignBlobResponse".into() }}
 include!("cbws.iam.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)

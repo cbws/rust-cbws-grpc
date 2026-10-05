@@ -119,9 +119,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Gets a service account. Requires `iam.cbws.xyz/ServiceAccount/get` on
- the service account.
-*/
         pub async fn get_service_account(
             &mut self,
             request: impl tonic::IntoRequest<super::GetServiceAccountRequest>,
@@ -145,12 +142,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Creates a service account in a project and returns it. Requires
- `iam.cbws.xyz/ServiceAccount/create` on the project.
-
- The new account gets a system-managed key straight away, so it can
- sign and get access tokens without a user-managed key.
-*/
         pub async fn create_service_account(
             &mut self,
             request: impl tonic::IntoRequest<super::CreateServiceAccountRequest>,
@@ -177,12 +168,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Deletes a service account and all of its keys. Requires
- `iam.cbws.xyz/ServiceAccount/delete` on the service account.
-
- Role bindings that name the account on other resources are not
- removed. Remove them from those resources' policies.
-*/
         pub async fn delete_service_account(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteServiceAccountRequest>,
@@ -209,10 +194,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Generates an OAuth 2.0 access token for a service account, valid for
- one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
- the service account.
-*/
         pub async fn generate_access_token(
             &mut self,
             request: impl tonic::IntoRequest<super::GenerateAccessTokenRequest>,
@@ -242,14 +223,54 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Lists the keys of a service account, newest first. Requires
- `iam.cbws.xyz/ServiceAccountKey/list` on the service account.
-
- A key is listed once its validity has started. The listed keys carry
- no key material. Use
- [GetServiceAccountKey][cbws.iam.v1alpha1.IAMService.GetServiceAccountKey]
- for a key's public key.
-*/
+        pub async fn sign_jwt(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SignJwtRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SignJwtResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/SignJwt",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "SignJwt"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn sign_blob(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SignBlobRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SignBlobResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.iam.v1alpha1.IAMService/SignBlob",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "SignBlob"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn list_service_account_keys(
             &mut self,
             request: impl tonic::IntoRequest<super::ListServiceAccountKeysRequest>,
@@ -279,9 +300,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Gets a service account key with its public key. Requires
- `iam.cbws.xyz/ServiceAccountKey/get` on the key.
-*/
         pub async fn get_service_account_key(
             &mut self,
             request: impl tonic::IntoRequest<super::GetServiceAccountKeyRequest>,
@@ -311,14 +329,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Creates a user-managed key for a service account and returns it with
- its private key. Requires `iam.cbws.xyz/ServiceAccountKey/create` on
- the service account.
-
- The private key is returned only in this response. CBWS does not keep
- it, so store it safely: it lets anyone who holds it act as the service
- account.
-*/
         pub async fn create_service_account_key(
             &mut self,
             request: impl tonic::IntoRequest<super::CreateServiceAccountKeyRequest>,
@@ -348,10 +358,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Deletes a user-managed service account key. Requires
- `iam.cbws.xyz/ServiceAccountKey/delete` on the key. System-managed keys
- cannot be deleted.
-*/
         pub async fn delete_service_account_key(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteServiceAccountKeyRequest>,
@@ -378,17 +384,6 @@ pub mod iam_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /** Gets the IAM policy of a service account. Requires
- `iam.cbws.xyz/ServiceAccount/getIAMPolicy` on the service account.
-
- The policy says who has access to the service account as a resource,
- such as who may get tokens for it. It does not say what the service
- account itself has access to. That is in the policies of the resources
- it is granted on.
-
- The `resource` is the service account's resource name,
- `projects/{project}/serviceAccounts/{email}`.
-*/
         pub async fn get_policy(
             &mut self,
             request: impl tonic::IntoRequest<
@@ -415,16 +410,6 @@ pub mod iam_service_client {
                 .insert(GrpcMethod::new("cbws.iam.v1alpha1.IAMService", "GetPolicy"));
             self.inner.unary(req, path, codec).await
         }
-        /** Replaces the IAM policy of a service account. Requires
- `iam.cbws.xyz/ServiceAccount/setIAMPolicy` on the service account.
-
- Use it to grant access to the service account as a resource, such as
- the right to get tokens for it. To grant the service account access to
- another resource, such as a project, set the policy of that resource.
-
- The `resource` is the service account's resource name,
- `projects/{project}/serviceAccounts/{email}`.
-*/
         pub async fn set_policy(
             &mut self,
             request: impl tonic::IntoRequest<
@@ -473,37 +458,18 @@ pub mod iam_service_server {
             tonic::Response<super::ListServiceAccountsResponse>,
             tonic::Status,
         >;
-        /** Gets a service account. Requires `iam.cbws.xyz/ServiceAccount/get` on
- the service account.
-*/
         async fn get_service_account(
             &self,
             request: tonic::Request<super::GetServiceAccountRequest>,
         ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status>;
-        /** Creates a service account in a project and returns it. Requires
- `iam.cbws.xyz/ServiceAccount/create` on the project.
-
- The new account gets a system-managed key straight away, so it can
- sign and get access tokens without a user-managed key.
-*/
         async fn create_service_account(
             &self,
             request: tonic::Request<super::CreateServiceAccountRequest>,
         ) -> std::result::Result<tonic::Response<super::ServiceAccount>, tonic::Status>;
-        /** Deletes a service account and all of its keys. Requires
- `iam.cbws.xyz/ServiceAccount/delete` on the service account.
-
- Role bindings that name the account on other resources are not
- removed. Remove them from those resources' policies.
-*/
         async fn delete_service_account(
             &self,
             request: tonic::Request<super::DeleteServiceAccountRequest>,
         ) -> std::result::Result<tonic::Response<()>, tonic::Status>;
-        /** Generates an OAuth 2.0 access token for a service account, valid for
- one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
- the service account.
-*/
         async fn generate_access_token(
             &self,
             request: tonic::Request<super::GenerateAccessTokenRequest>,
@@ -511,14 +477,17 @@ pub mod iam_service_server {
             tonic::Response<super::GenerateAccessTokenResponse>,
             tonic::Status,
         >;
-        /** Lists the keys of a service account, newest first. Requires
- `iam.cbws.xyz/ServiceAccountKey/list` on the service account.
-
- A key is listed once its validity has started. The listed keys carry
- no key material. Use
- [GetServiceAccountKey][cbws.iam.v1alpha1.IAMService.GetServiceAccountKey]
- for a key's public key.
-*/
+        async fn sign_jwt(
+            &self,
+            request: tonic::Request<super::SignJwtRequest>,
+        ) -> std::result::Result<tonic::Response<super::SignJwtResponse>, tonic::Status>;
+        async fn sign_blob(
+            &self,
+            request: tonic::Request<super::SignBlobRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SignBlobResponse>,
+            tonic::Status,
+        >;
         async fn list_service_account_keys(
             &self,
             request: tonic::Request<super::ListServiceAccountKeysRequest>,
@@ -526,9 +495,6 @@ pub mod iam_service_server {
             tonic::Response<super::ListServiceAccountKeysResponse>,
             tonic::Status,
         >;
-        /** Gets a service account key with its public key. Requires
- `iam.cbws.xyz/ServiceAccountKey/get` on the key.
-*/
         async fn get_service_account_key(
             &self,
             request: tonic::Request<super::GetServiceAccountKeyRequest>,
@@ -536,14 +502,6 @@ pub mod iam_service_server {
             tonic::Response<super::ServiceAccountKey>,
             tonic::Status,
         >;
-        /** Creates a user-managed key for a service account and returns it with
- its private key. Requires `iam.cbws.xyz/ServiceAccountKey/create` on
- the service account.
-
- The private key is returned only in this response. CBWS does not keep
- it, so store it safely: it lets anyone who holds it act as the service
- account.
-*/
         async fn create_service_account_key(
             &self,
             request: tonic::Request<super::CreateServiceAccountKeyRequest>,
@@ -551,25 +509,10 @@ pub mod iam_service_server {
             tonic::Response<super::ServiceAccountKey>,
             tonic::Status,
         >;
-        /** Deletes a user-managed service account key. Requires
- `iam.cbws.xyz/ServiceAccountKey/delete` on the key. System-managed keys
- cannot be deleted.
-*/
         async fn delete_service_account_key(
             &self,
             request: tonic::Request<super::DeleteServiceAccountKeyRequest>,
         ) -> std::result::Result<tonic::Response<()>, tonic::Status>;
-        /** Gets the IAM policy of a service account. Requires
- `iam.cbws.xyz/ServiceAccount/getIAMPolicy` on the service account.
-
- The policy says who has access to the service account as a resource,
- such as who may get tokens for it. It does not say what the service
- account itself has access to. That is in the policies of the resources
- it is granted on.
-
- The `resource` is the service account's resource name,
- `projects/{project}/serviceAccounts/{email}`.
-*/
         async fn get_policy(
             &self,
             request: tonic::Request<super::super::policy::v1alpha1::GetPolicyRequest>,
@@ -577,16 +520,6 @@ pub mod iam_service_server {
             tonic::Response<super::super::policy::v1alpha1::Policy>,
             tonic::Status,
         >;
-        /** Replaces the IAM policy of a service account. Requires
- `iam.cbws.xyz/ServiceAccount/setIAMPolicy` on the service account.
-
- Use it to grant access to the service account as a resource, such as
- the right to get tokens for it. To grant the service account access to
- another resource, such as a project, set the policy of that resource.
-
- The `resource` is the service account's resource name,
- `projects/{project}/serviceAccounts/{email}`.
-*/
         async fn set_policy(
             &self,
             request: tonic::Request<super::super::policy::v1alpha1::SetPolicyRequest>,
@@ -886,6 +819,96 @@ pub mod iam_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GenerateAccessTokenSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/SignJwt" => {
+                    #[allow(non_camel_case_types)]
+                    struct SignJwtSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::SignJwtRequest>
+                    for SignJwtSvc<T> {
+                        type Response = super::SignJwtResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SignJwtRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::sign_jwt(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SignJwtSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.iam.v1alpha1.IAMService/SignBlob" => {
+                    #[allow(non_camel_case_types)]
+                    struct SignBlobSvc<T: IamService>(pub Arc<T>);
+                    impl<
+                        T: IamService,
+                    > tonic::server::UnaryService<super::SignBlobRequest>
+                    for SignBlobSvc<T> {
+                        type Response = super::SignBlobResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SignBlobRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as IamService>::sign_blob(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SignBlobSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
