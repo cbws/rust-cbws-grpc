@@ -353,6 +353,12 @@ pub struct CreateMachineMetadata {
     /// The machine being created.
     #[prost(message, optional, tag="5")]
     pub machine: ::core::option::Option<Machine>,
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for CreateMachineMetadata {
 const NAME: &'static str = "CreateMachineMetadata";
@@ -381,6 +387,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.StopMa
 /// The metadata of a stop machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StopMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for StopMachineMetadata {
 const NAME: &'static str = "StopMachineMetadata";
@@ -409,6 +421,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.StartM
 /// The metadata of a start machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StartMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for StartMachineMetadata {
 const NAME: &'static str = "StartMachineMetadata";
@@ -437,6 +455,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResetM
 /// The metadata of a reset machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResetMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for ResetMachineMetadata {
 const NAME: &'static str = "ResetMachineMetadata";
@@ -471,6 +495,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Reinst
 /// The metadata of a reinstall machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ReinstallMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for ReinstallMachineMetadata {
 const NAME: &'static str = "ReinstallMachineMetadata";
@@ -505,6 +535,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Resize
 /// The metadata of a resize machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResizeMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for ResizeMachineMetadata {
 const NAME: &'static str = "ResizeMachineMetadata";
@@ -525,6 +561,12 @@ fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Delete
 /// The metadata of a delete machine operation.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 impl ::prost::Name for DeleteMachineMetadata {
 const NAME: &'static str = "DeleteMachineMetadata";
