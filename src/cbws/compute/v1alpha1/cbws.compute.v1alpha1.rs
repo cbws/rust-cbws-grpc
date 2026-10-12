@@ -85,6 +85,10 @@ pub struct Machine {
     /// leaves out `status`.
     #[prost(enumeration="machine::State", tag="8")]
     pub state: i32,
+    /// When the machine was created, which is when it was requested rather than when it first
+    /// booted. Unset where the time is not known.
+    #[prost(message, optional, tag="19")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
 }
 /// Nested message and enum types in `Machine`.
 pub mod machine {
