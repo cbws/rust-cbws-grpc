@@ -478,6 +478,87 @@ pub mod compute_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn list_image_families(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListImageFamiliesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListImageFamiliesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.compute.v1alpha1.ComputeService/ListImageFamilies",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.compute.v1alpha1.ComputeService",
+                        "ListImageFamilies",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn get_image_family(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetImageFamilyRequest>,
+        ) -> std::result::Result<tonic::Response<super::ImageFamily>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.compute.v1alpha1.ComputeService/GetImageFamily",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.compute.v1alpha1.ComputeService",
+                        "GetImageFamily",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn get_image_from_family(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetImageFromFamilyRequest>,
+        ) -> std::result::Result<tonic::Response<super::Image>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cbws.compute.v1alpha1.ComputeService/GetImageFromFamily",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cbws.compute.v1alpha1.ComputeService",
+                        "GetImageFromFamily",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -581,6 +662,21 @@ pub mod compute_service_server {
         async fn get_image(
             &self,
             request: tonic::Request<super::GetImageRequest>,
+        ) -> std::result::Result<tonic::Response<super::Image>, tonic::Status>;
+        async fn list_image_families(
+            &self,
+            request: tonic::Request<super::ListImageFamiliesRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListImageFamiliesResponse>,
+            tonic::Status,
+        >;
+        async fn get_image_family(
+            &self,
+            request: tonic::Request<super::GetImageFamilyRequest>,
+        ) -> std::result::Result<tonic::Response<super::ImageFamily>, tonic::Status>;
+        async fn get_image_from_family(
+            &self,
+            request: tonic::Request<super::GetImageFromFamilyRequest>,
         ) -> std::result::Result<tonic::Response<super::Image>, tonic::Status>;
     }
     #[derive(Debug)]
@@ -1281,6 +1377,147 @@ pub mod compute_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetImageSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.compute.v1alpha1.ComputeService/ListImageFamilies" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListImageFamiliesSvc<T: ComputeService>(pub Arc<T>);
+                    impl<
+                        T: ComputeService,
+                    > tonic::server::UnaryService<super::ListImageFamiliesRequest>
+                    for ListImageFamiliesSvc<T> {
+                        type Response = super::ListImageFamiliesResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListImageFamiliesRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ComputeService>::list_image_families(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListImageFamiliesSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.compute.v1alpha1.ComputeService/GetImageFamily" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetImageFamilySvc<T: ComputeService>(pub Arc<T>);
+                    impl<
+                        T: ComputeService,
+                    > tonic::server::UnaryService<super::GetImageFamilyRequest>
+                    for GetImageFamilySvc<T> {
+                        type Response = super::ImageFamily;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetImageFamilyRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ComputeService>::get_image_family(&inner, request)
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetImageFamilySvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cbws.compute.v1alpha1.ComputeService/GetImageFromFamily" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetImageFromFamilySvc<T: ComputeService>(pub Arc<T>);
+                    impl<
+                        T: ComputeService,
+                    > tonic::server::UnaryService<super::GetImageFromFamilyRequest>
+                    for GetImageFromFamilySvc<T> {
+                        type Response = super::Image;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetImageFromFamilyRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as ComputeService>::get_image_from_family(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetImageFromFamilySvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

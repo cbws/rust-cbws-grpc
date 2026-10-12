@@ -20,6 +20,24 @@ impl ::prost::Name for Image {
 const NAME: &'static str = "Image";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.Image".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.Image".into() }}
+/// A named series of images, such as all the images of one operating system
+/// release. A machine created or reinstalled from a family gets the family's
+/// current image for its machine type. Use GetImageFromFamily to see which
+/// image that is.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ImageFamily {
+    /// The resource name of the family, such as
+    /// `projects/my-project-123/families/ubuntu-2404-lts`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// The project that holds the family, such as `projects/my-project-123`.
+    #[prost(string, tag="2")]
+    pub parent: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ImageFamily {
+const NAME: &'static str = "ImageFamily";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ImageFamily".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ImageFamily".into() }}
 /// A virtual machine.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Machine {
@@ -693,5 +711,73 @@ impl ::prost::Name for GetImageRequest {
 const NAME: &'static str = "GetImageRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageRequest".into() }}
+/// The request to list image families.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ListImageFamiliesRequest {
+    /// Required. The project whose image families to list, such as
+    /// `projects/my-project-123`.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Optional. The maximum number of families to return. The service may
+    /// return fewer. Get further families by passing
+    /// [ListImageFamiliesResponse.next_page_token][cbws.compute.v1alpha1.ListImageFamiliesResponse.next_page_token]
+    /// in a subsequent request.
+    #[prost(int32, tag="2")]
+    pub page_size: i32,
+    /// Optional. The page token returned in an earlier
+    /// [ListImageFamiliesResponse.next_page_token][cbws.compute.v1alpha1.ListImageFamiliesResponse.next_page_token].
+    #[prost(string, tag="3")]
+    pub page_token: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ListImageFamiliesRequest {
+const NAME: &'static str = "ListImageFamiliesRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListImageFamiliesRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListImageFamiliesRequest".into() }}
+/// The response to a request to list image families.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListImageFamiliesResponse {
+    /// The image families in the project.
+    #[prost(message, repeated, tag="1")]
+    pub image_families: ::prost::alloc::vec::Vec<ImageFamily>,
+    /// To retrieve the next page of results, set
+    /// [ListImageFamiliesRequest.page_token][cbws.compute.v1alpha1.ListImageFamiliesRequest.page_token]
+    /// to this value. Empty on the last page.
+    #[prost(string, tag="2")]
+    pub next_page_token: ::prost::alloc::string::String,
+}
+impl ::prost::Name for ListImageFamiliesResponse {
+const NAME: &'static str = "ListImageFamiliesResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ListImageFamiliesResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ListImageFamiliesResponse".into() }}
+/// The request to get an image family.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetImageFamilyRequest {
+    /// Required. The resource name of the family, such as
+    /// `projects/my-project-123/families/ubuntu-2404-lts`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for GetImageFamilyRequest {
+const NAME: &'static str = "GetImageFamilyRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageFamilyRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageFamilyRequest".into() }}
+/// The request to find the image a family resolves to.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetImageFromFamilyRequest {
+    /// Required. The resource name of the family, such as
+    /// `projects/my-project-123/families/ubuntu-2404-lts`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Required. The machine type the image is for, such as
+    /// `zones/nl-ein-1/types/g4.2` or `machineTypes/g4.2`. A family can hold
+    /// different images for different machine types, so the machine type
+    /// decides which image applies.
+    #[prost(string, tag="2")]
+    pub machine_type: ::prost::alloc::string::String,
+}
+impl ::prost::Name for GetImageFromFamilyRequest {
+const NAME: &'static str = "GetImageFromFamilyRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageFromFamilyRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageFromFamilyRequest".into() }}
 include!("cbws.compute.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)
