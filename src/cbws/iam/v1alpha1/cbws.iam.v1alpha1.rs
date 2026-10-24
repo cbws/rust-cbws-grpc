@@ -273,7 +273,7 @@ pub struct ListServiceAccountKeysRequest {
     #[prost(string, tag="1")]
     pub parent: ::prost::alloc::string::String,
     /// Optional. The key types to list. Empty lists keys of every type.
-    #[prost(enumeration="ServiceAccountKeyType", repeated, tag="2")]
+    #[prost(enumeration="ServiceAccountKeyType", repeated, packed="false", tag="2")]
     pub key_types: ::prost::alloc::vec::Vec<i32>,
 }
 impl ::prost::Name for ListServiceAccountKeysRequest {

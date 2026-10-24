@@ -90,15 +90,6 @@ pub mod projects_service_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
-        /** Creates a project in an organization and returns it. Requires
- `projects.cbws.xyz/Project/create` on the organization.
-
- The new project's IAM policy has two bindings: the caller gets the
- `roles/owner` role, and a CBWS support principal gets the
- `roles/tech-support` role, so that CBWS support can help with the
- project. Both show in
- [GetPolicy][cbws.projects.v1alpha1.ProjectsService.GetPolicy].
-*/
         pub async fn create_project(
             &mut self,
             request: impl tonic::IntoRequest<super::CreateProjectRequest>,
@@ -294,6 +285,10 @@ pub mod projects_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        /** Replaces the IAM policy of a project. Requires
+ `projects.cbws.xyz/Project/setIAMPolicy` on the project. The `resource`
+ is the project's resource name, such as `projects/my-project`.
+*/
         pub async fn set_policy(
             &mut self,
             request: impl tonic::IntoRequest<
@@ -373,15 +368,6 @@ pub mod projects_service_server {
     /// Generated trait containing gRPC methods that should be implemented for use with ProjectsServiceServer.
     #[async_trait]
     pub trait ProjectsService: std::marker::Send + std::marker::Sync + 'static {
-        /** Creates a project in an organization and returns it. Requires
- `projects.cbws.xyz/Project/create` on the organization.
-
- The new project's IAM policy has two bindings: the caller gets the
- `roles/owner` role, and a CBWS support principal gets the
- `roles/tech-support` role, so that CBWS support can help with the
- project. Both show in
- [GetPolicy][cbws.projects.v1alpha1.ProjectsService.GetPolicy].
-*/
         async fn create_project(
             &self,
             request: tonic::Request<super::CreateProjectRequest>,
@@ -445,6 +431,10 @@ pub mod projects_service_server {
             tonic::Response<super::super::super::iam::policy::v1alpha1::Policy>,
             tonic::Status,
         >;
+        /** Replaces the IAM policy of a project. Requires
+ `projects.cbws.xyz/Project/setIAMPolicy` on the project. The `resource`
+ is the project's resource name, such as `projects/my-project`.
+*/
         async fn set_policy(
             &self,
             request: tonic::Request<
