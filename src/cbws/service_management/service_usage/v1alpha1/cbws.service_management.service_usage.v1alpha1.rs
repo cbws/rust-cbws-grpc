@@ -22,7 +22,7 @@ impl ::prost::Name for Service {
 const NAME: &'static str = "Service";
 const PACKAGE: &'static str = "cbws.service_management.service_usage.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.service_management.service_usage.v1alpha1.Service".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.service_management.service_usage.v1alpha1.Service".into() }}
-/// The name and title of a service.
+/// The name, title and launch stage of a service.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ServiceConfig {
     /// The name of the service, such as `logging.cbws.xyz`. It is the last
@@ -32,11 +32,54 @@ pub struct ServiceConfig {
     /// The human-readable title of the service.
     #[prost(string, tag="2")]
     pub title: ::prost::alloc::string::String,
+    /// The service's launch stage.
+    #[prost(enumeration="LaunchStage", tag="3")]
+    pub launch_stage: i32,
 }
 impl ::prost::Name for ServiceConfig {
 const NAME: &'static str = "ServiceConfig";
 const PACKAGE: &'static str = "cbws.service_management.service_usage.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.service_management.service_usage.v1alpha1.ServiceConfig".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.service_management.service_usage.v1alpha1.ServiceConfig".into() }}
+/// How far a service is from general availability, as the CBWS launch stages
+/// standard defines it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum LaunchStage {
+    /// Not specified. Never returned.
+    Unspecified = 0,
+    /// Only selected projects can use the service. It has no SLA, and it can
+    /// still change.
+    PrivatePreview = 2,
+    /// Any project can enable the service, but it has no SLA, and its API can
+    /// still change.
+    Preview = 3,
+    /// The service is generally available.
+    Ga = 4,
+}
+impl LaunchStage {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "LAUNCH_STAGE_UNSPECIFIED",
+            Self::PrivatePreview => "LAUNCH_STAGE_PRIVATE_PREVIEW",
+            Self::Preview => "LAUNCH_STAGE_PREVIEW",
+            Self::Ga => "LAUNCH_STAGE_GA",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LAUNCH_STAGE_UNSPECIFIED" => Some(Self::Unspecified),
+            "LAUNCH_STAGE_PRIVATE_PREVIEW" => Some(Self::PrivatePreview),
+            "LAUNCH_STAGE_PREVIEW" => Some(Self::Preview),
+            "LAUNCH_STAGE_GA" => Some(Self::Ga),
+            _ => None,
+        }
+    }
+}
 /// Whether a service is enabled in a project.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
