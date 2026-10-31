@@ -25,6 +25,10 @@ pub struct ServiceAccount {
     /// characters.
     #[prost(string, tag="6")]
     pub display_name: ::prost::alloc::string::String,
+    /// Optional. A description of the service account, at most 128
+    /// characters.
+    #[prost(string, tag="8")]
+    pub description: ::prost::alloc::string::String,
 }
 impl ::prost::Name for ServiceAccount {
 const NAME: &'static str = "ServiceAccount";
@@ -245,7 +249,7 @@ pub struct CreateServiceAccountRequest {
     #[prost(string, tag="2")]
     pub account_id: ::prost::alloc::string::String,
     /// Optional. The properties of the new service account. Only
-    /// `display_name` is read.
+    /// `display_name` and `description` are read.
     #[prost(message, optional, tag="3")]
     pub service_account: ::core::option::Option<ServiceAccount>,
 }
