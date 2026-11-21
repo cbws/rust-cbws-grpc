@@ -367,6 +367,10 @@ pub struct GenerateAccessTokenResponse {
     /// When the token expires.
     #[prost(message, optional, tag="3")]
     pub expire_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// The unique identifier (`jti`) of the generated access token, for audit
+    /// correlation.
+    #[prost(string, tag="4")]
+    pub token_id: ::prost::alloc::string::String,
 }
 impl ::prost::Name for GenerateAccessTokenResponse {
 const NAME: &'static str = "GenerateAccessTokenResponse";
