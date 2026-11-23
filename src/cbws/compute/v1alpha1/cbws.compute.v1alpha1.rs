@@ -46,6 +46,10 @@ pub struct Machine {
     /// request's `parent` and `machine_id`.
     #[prost(string, tag="1")]
     pub name: ::prost::alloc::string::String,
+    /// A unique identifier for the machine, a UUID assigned by CBWS. A machine created later with
+    /// the same name has a different uid, which is what tells the two and their operations apart.
+    #[prost(string, tag="20")]
+    pub uid: ::prost::alloc::string::String,
     /// The project that holds the machine, such as `projects/my-project-123`.
     #[prost(string, tag="2")]
     pub parent: ::prost::alloc::string::String,
@@ -407,8 +411,16 @@ const NAME: &'static str = "StopMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.StopMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.StopMachineResponse".into() }}
 /// The metadata of a stop machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StopMachineMetadata {
+    /// The machine being stopped, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is deleted.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
@@ -441,8 +453,16 @@ const NAME: &'static str = "StartMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.StartMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.StartMachineResponse".into() }}
 /// The metadata of a start machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StartMachineMetadata {
+    /// The machine being started, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is deleted.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
@@ -475,8 +495,16 @@ const NAME: &'static str = "ResetMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResetMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResetMachineResponse".into() }}
 /// The metadata of a reset machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResetMachineMetadata {
+    /// The machine being reset, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is deleted.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
@@ -515,8 +543,22 @@ const NAME: &'static str = "ReinstallMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ReinstallMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ReinstallMachineResponse".into() }}
 /// The metadata of a reinstall machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ReinstallMachineMetadata {
+    /// The machine being reinstalled, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is deleted.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
+    /// The single image the machine is reinstalled from, such as
+    /// `projects/my-project-123/images/ubuntu-2404-lts-20260901`. When the request
+    /// gave an image family, this is the image the family resolved to, so it keeps
+    /// naming what was installed after the family moves on.
+    #[prost(string, tag="5")]
+    pub image: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
@@ -555,8 +597,25 @@ const NAME: &'static str = "ResizeMachineResponse";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResizeMachineResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResizeMachineResponse".into() }}
 /// The metadata of a resize machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResizeMachineMetadata {
+    /// The machine being resized, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is deleted.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
+    /// The machine type the machine had before the resize, such as
+    /// `zones/nl-ein-1/types/g4.1`.
+    #[prost(string, tag="5")]
+    pub previous_type: ::prost::alloc::string::String,
+    /// The machine type the machine is resized to, such as
+    /// `zones/nl-ein-1/types/g4.2`. Always names a zone, also when the request
+    /// gave `machineTypes/g4.2`.
+    #[prost(string, tag="6")]
+    pub r#type: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
@@ -581,8 +640,16 @@ const NAME: &'static str = "DeleteMachineRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.DeleteMachineRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.DeleteMachineRequest".into() }}
 /// The metadata of a delete machine operation.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteMachineMetadata {
+    /// The machine being deleted, such as `projects/my-project-123/machines/web-1`.
+    /// It stays set after the machine is gone.
+    #[prost(string, tag="3")]
+    pub machine: ::prost::alloc::string::String,
+    /// The [uid][cbws.compute.v1alpha1.Machine.uid] of that machine, which tells it
+    /// apart from a machine created later with the same name.
+    #[prost(string, tag="4")]
+    pub machine_uid: ::prost::alloc::string::String,
     /// When the operation was created. Unset where the time is not known.
     #[prost(message, optional, tag="1")]
     pub create_time: ::core::option::Option<::prost_types::Timestamp>,
