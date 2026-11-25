@@ -174,6 +174,39 @@ pub mod machine {
             }
         }
     }
+    /// Whether a machine runs the CBWS agent.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[repr(i32)]
+    pub enum AgentInstallation {
+        /// On create, the platform default. Never returned.
+        Unspecified = 0,
+        /// The machine runs the agent.
+        Enabled = 1,
+        /// The machine does not run the agent.
+        Disabled = 2,
+    }
+    impl AgentInstallation {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "AGENT_INSTALLATION_UNSPECIFIED",
+                Self::Enabled => "AGENT_INSTALLATION_ENABLED",
+                Self::Disabled => "AGENT_INSTALLATION_DISABLED",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "AGENT_INSTALLATION_UNSPECIFIED" => Some(Self::Unspecified),
+                "AGENT_INSTALLATION_ENABLED" => Some(Self::Enabled),
+                "AGENT_INSTALLATION_DISABLED" => Some(Self::Disabled),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for Machine {
 const NAME: &'static str = "Machine";
@@ -846,5 +879,150 @@ impl ::prost::Name for GetImageFromFamilyRequest {
 const NAME: &'static str = "GetImageFromFamilyRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageFromFamilyRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageFromFamilyRequest".into() }}
+/// The CBWS agent of a machine: the program in the guest that lets the platform reach into the
+/// machine, as the platform last saw it. Every machine has one, whether or not the agent is
+/// installed; [state][cbws.compute.v1alpha1.MachineAgent.state] says which.
+///
+/// Whether a machine gets the agent is chosen on the machine itself, with
+/// [agent_installation][cbws.compute.v1alpha1.Machine.agent_installation].
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct MachineAgent {
+    /// The resource name of the agent, such as `projects/my-project-123/machines/web-1/agent`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// The state of the agent.
+    #[prost(enumeration="machine_agent::State", tag="2")]
+    pub state: i32,
+    /// When the agent's current connection to the platform opened. Unset while it has none.
+    #[prost(message, optional, tag="3")]
+    pub connect_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the platform last checked the agent's health. Unset while it has no connection.
+    #[prost(message, optional, tag="4")]
+    pub check_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// The agent's features, as the agent last reported them. Empty while the agent is not
+    /// connected.
+    ///
+    /// Features are switched on and off only in the guest, never through the API, so that the
+    /// machine's owner keeps the last word on what the platform can do in it.
+    #[prost(message, repeated, tag="5")]
+    pub features: ::prost::alloc::vec::Vec<machine_agent::Feature>,
+}
+/// Nested message and enum types in `MachineAgent`.
+pub mod machine_agent {
+    /// A feature of the agent that the machine's owner can switch off in the guest.
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct Feature {
+        /// The name of the feature: `exec` or `forward`.
+        #[prost(string, tag="1")]
+        pub name: ::prost::alloc::string::String,
+        /// The state of the feature, as the agent last reported it.
+        #[prost(enumeration="feature::State", tag="2")]
+        pub state: i32,
+    }
+    /// Nested message and enum types in `Feature`.
+    pub mod feature {
+        /// The state of a feature.
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+        #[repr(i32)]
+        pub enum State {
+            /// The state is not known.
+            Unspecified = 0,
+            /// The feature is on.
+            Enabled = 1,
+            /// The machine's owner switched the feature off in the guest.
+            Disabled = 2,
+            /// The agent is too old to report the feature.
+            Unsupported = 3,
+        }
+        impl State {
+            /// String value of the enum field names used in the ProtoBuf definition.
+            ///
+            /// The values are not transformed in any way and thus are considered stable
+            /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+            pub fn as_str_name(&self) -> &'static str {
+                match self {
+                    Self::Unspecified => "STATE_UNSPECIFIED",
+                    Self::Enabled => "STATE_ENABLED",
+                    Self::Disabled => "STATE_DISABLED",
+                    Self::Unsupported => "STATE_UNSUPPORTED",
+                }
+            }
+            /// Creates an enum from field names used in the ProtoBuf definition.
+            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+                match value {
+                    "STATE_UNSPECIFIED" => Some(Self::Unspecified),
+                    "STATE_ENABLED" => Some(Self::Enabled),
+                    "STATE_DISABLED" => Some(Self::Disabled),
+                    "STATE_UNSUPPORTED" => Some(Self::Unsupported),
+                    _ => None,
+                }
+            }
+        }
+    }
+impl ::prost::Name for Feature {
+const NAME: &'static str = "Feature";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.MachineAgent.Feature".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.MachineAgent.Feature".into() }}
+    /// The state of an agent.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[repr(i32)]
+    pub enum State {
+        /// The state is not known right now, such as shortly after the platform restarts. Read it
+        /// again later.
+        Unspecified = 0,
+        /// The machine does not run the agent: it was created or reinstalled without it, or from an
+        /// image the agent is not published for.
+        NotInstalled = 1,
+        /// The agent is connected to the platform and answers it.
+        Connected = 2,
+        /// The agent is not connected to the platform. The machine may be stopped or still booting, or
+        /// the agent may have failed to install, been stopped or been removed in the guest.
+        Disconnected = 3,
+        /// The agent is connected to the platform but does not answer it as healthy.
+        Unhealthy = 4,
+    }
+    impl State {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "STATE_UNSPECIFIED",
+                Self::NotInstalled => "STATE_NOT_INSTALLED",
+                Self::Connected => "STATE_CONNECTED",
+                Self::Disconnected => "STATE_DISCONNECTED",
+                Self::Unhealthy => "STATE_UNHEALTHY",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "STATE_UNSPECIFIED" => Some(Self::Unspecified),
+                "STATE_NOT_INSTALLED" => Some(Self::NotInstalled),
+                "STATE_CONNECTED" => Some(Self::Connected),
+                "STATE_DISCONNECTED" => Some(Self::Disconnected),
+                "STATE_UNHEALTHY" => Some(Self::Unhealthy),
+                _ => None,
+            }
+        }
+    }
+}
+impl ::prost::Name for MachineAgent {
+const NAME: &'static str = "MachineAgent";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.MachineAgent".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.MachineAgent".into() }}
+/// The request to get the agent of a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetMachineAgentRequest {
+    /// Required. The resource name of the agent, such as
+    /// `projects/my-project-123/machines/web-1/agent`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for GetMachineAgentRequest {
+const NAME: &'static str = "GetMachineAgentRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetMachineAgentRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetMachineAgentRequest".into() }}
 include!("cbws.compute.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)
