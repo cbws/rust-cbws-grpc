@@ -1024,5 +1024,37 @@ impl ::prost::Name for GetMachineAgentRequest {
 const NAME: &'static str = "GetMachineAgentRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetMachineAgentRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetMachineAgentRequest".into() }}
+/// The request for a URL that opens a connection to a port on a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RequestMachineAgentForwardRequest {
+    /// Required. The resource name of the agent, such as
+    /// `projects/my-project-123/machines/web-1/agent`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Required. The port on the machine's loopback to connect to, from 1 to
+    /// 65535, such as 22 for SSH.
+    #[prost(int32, tag="2")]
+    pub port: i32,
+}
+impl ::prost::Name for RequestMachineAgentForwardRequest {
+const NAME: &'static str = "RequestMachineAgentForwardRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.RequestMachineAgentForwardRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.RequestMachineAgentForwardRequest".into() }}
+/// A URL that opens a connection to a port on a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RequestMachineAgentForwardResponse {
+    /// The websocket URL that opens the connection. Treat it as a secret: it
+    /// gives access to the port on the machine.
+    #[prost(string, tag="1")]
+    pub url: ::prost::alloc::string::String,
+    /// When the URL stops opening a connection. A connection opened before
+    /// then is not ended by it.
+    #[prost(message, optional, tag="2")]
+    pub expire_time: ::core::option::Option<::prost_types::Timestamp>,
+}
+impl ::prost::Name for RequestMachineAgentForwardResponse {
+const NAME: &'static str = "RequestMachineAgentForwardResponse";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.RequestMachineAgentForwardResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.RequestMachineAgentForwardResponse".into() }}
 include!("cbws.compute.v1alpha1.tonic.rs");
 // @@protoc_insertion_point(module)
