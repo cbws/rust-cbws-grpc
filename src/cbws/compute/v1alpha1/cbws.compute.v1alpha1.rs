@@ -15,6 +15,67 @@ pub struct Image {
     /// no family.
     #[prost(string, tag="3")]
     pub family: ::prost::alloc::string::String,
+    /// Whether the image can build machines. Only a `STATE_READY` image can be
+    /// named on a machine or picked from its family.
+    #[prost(enumeration="image::State", tag="4")]
+    pub state: i32,
+    /// When the image was created. Unset where the time is not known.
+    #[prost(message, optional, tag="5")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// The machine the image was made from, such as
+    /// `projects/my-project/machines/web-1`. Empty for an image that was not made
+    /// from a machine. The name stays after the machine is deleted, and may then
+    /// name a different machine created later under the same name;
+    /// `source_machine_uid` tells the two apart.
+    #[prost(string, tag="6")]
+    pub source_machine: ::prost::alloc::string::String,
+    /// The uid of the machine the image was made from. It matches the
+    /// machine's `uid` only while `source_machine` still names that same machine.
+    /// Empty for an image that was not made from a machine.
+    #[prost(string, tag="7")]
+    pub source_machine_uid: ::prost::alloc::string::String,
+}
+/// Nested message and enum types in `Image`.
+pub mod image {
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[repr(i32)]
+    pub enum State {
+        Unspecified = 0,
+        /// The image is being made from its source machine.
+        Creating = 1,
+        /// The image can build machines.
+        Ready = 2,
+        /// Making the image failed. It cannot build machines and can only be deleted.
+        Failed = 3,
+        /// The image is being deleted.
+        Deleting = 4,
+    }
+    impl State {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "STATE_UNSPECIFIED",
+                Self::Creating => "STATE_CREATING",
+                Self::Ready => "STATE_READY",
+                Self::Failed => "STATE_FAILED",
+                Self::Deleting => "STATE_DELETING",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "STATE_UNSPECIFIED" => Some(Self::Unspecified),
+                "STATE_CREATING" => Some(Self::Creating),
+                "STATE_READY" => Some(Self::Ready),
+                "STATE_FAILED" => Some(Self::Failed),
+                "STATE_DELETING" => Some(Self::Deleting),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for Image {
 const NAME: &'static str = "Image";
@@ -811,6 +872,65 @@ impl ::prost::Name for GetImageRequest {
 const NAME: &'static str = "GetImageRequest";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.GetImageRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.GetImageRequest".into() }}
+/// The request to make an image from a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateImageRequest {
+    /// Required. The project to hold the image, such as `projects/my-project-123`.
+    /// It must be the project of the source machine.
+    #[prost(string, tag="1")]
+    pub parent: ::prost::alloc::string::String,
+    /// Required. The id the image is named by, which becomes the last segment of
+    /// its name.
+    #[prost(string, tag="2")]
+    pub image_id: ::prost::alloc::string::String,
+    /// Required. The image to create. `source_machine` is required and the
+    /// machine must be stopped. `family` is optional; a family that does not
+    /// exist yet is created.
+    #[prost(message, optional, tag="3")]
+    pub image: ::core::option::Option<Image>,
+}
+impl ::prost::Name for CreateImageRequest {
+const NAME: &'static str = "CreateImageRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.CreateImageRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.CreateImageRequest".into() }}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateImageMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
+}
+impl ::prost::Name for CreateImageMetadata {
+const NAME: &'static str = "CreateImageMetadata";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.CreateImageMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.CreateImageMetadata".into() }}
+/// The image delete request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteImageRequest {
+    /// Required. The resource name of the image, such as
+    /// `projects/my-project-123/images/my-image`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+}
+impl ::prost::Name for DeleteImageRequest {
+const NAME: &'static str = "DeleteImageRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.DeleteImageRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.DeleteImageRequest".into() }}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteImageMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
+}
+impl ::prost::Name for DeleteImageMetadata {
+const NAME: &'static str = "DeleteImageMetadata";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.DeleteImageMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.DeleteImageMetadata".into() }}
 /// The request to list image families.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ListImageFamiliesRequest {
