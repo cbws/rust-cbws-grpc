@@ -28,11 +28,25 @@ pub mod cbws {
             // @@protoc_insertion_point(cbws.iam.v1alpha1)
         }
     }
+    pub mod kubernetes {
+        // @@protoc_insertion_point(attribute:cbws.kubernetes.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/kubernetes/v1alpha1/cbws.kubernetes.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.kubernetes.v1alpha1)
+        }
+    }
     pub mod projects {
         // @@protoc_insertion_point(attribute:cbws.projects.v1alpha1)
         pub mod v1alpha1 {
             include!("cbws/projects/v1alpha1/cbws.projects.v1alpha1.rs");
             // @@protoc_insertion_point(cbws.projects.v1alpha1)
+        }
+    }
+    pub mod registry {
+        // @@protoc_insertion_point(attribute:cbws.registry.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/registry/v1alpha1/cbws.registry.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.registry.v1alpha1)
         }
     }
     pub mod service_management {
@@ -42,6 +56,13 @@ pub mod cbws {
                 include!("cbws/service_management/service_usage/v1alpha1/cbws.service_management.service_usage.v1alpha1.rs");
                 // @@protoc_insertion_point(cbws.service_management.service_usage.v1alpha1)
             }
+        }
+    }
+    pub mod sts {
+        // @@protoc_insertion_point(attribute:cbws.sts.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/sts/v1alpha1/cbws.sts.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.sts.v1alpha1)
         }
     }
     pub mod vpc {
