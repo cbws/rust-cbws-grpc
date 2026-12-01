@@ -84,6 +84,11 @@ pub mod google {
         include!("google/longrunning/google.longrunning.rs");
         // @@protoc_insertion_point(google.longrunning)
     }
+    // @@protoc_insertion_point(attribute:google.type)
+    pub mod r#type {
+        include!("google/r#type/google.type.rs");
+        // @@protoc_insertion_point(google.type)
+    }
     // @@protoc_insertion_point(attribute:google.rpc)
     pub mod rpc {
         include!("google/rpc/google.rpc.rs");
