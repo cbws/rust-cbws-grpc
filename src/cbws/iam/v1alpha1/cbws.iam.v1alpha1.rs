@@ -257,6 +257,23 @@ impl ::prost::Name for CreateServiceAccountRequest {
 const NAME: &'static str = "CreateServiceAccountRequest";
 const PACKAGE: &'static str = "cbws.iam.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.CreateServiceAccountRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.CreateServiceAccountRequest".into() }}
+/// The service account update request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UpdateServiceAccountRequest {
+    /// Required. The service account to update, named by its `name`.
+    #[prost(message, optional, tag="1")]
+    pub service_account: ::core::option::Option<ServiceAccount>,
+    /// The fields to update: `display_name` and `description`. Any other path
+    /// is refused with INVALID_ARGUMENT. A named field left empty is cleared.
+    /// Without a mask, the fields set in `service_account` are updated and the
+    /// others are left unchanged.
+    #[prost(message, optional, tag="2")]
+    pub update_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for UpdateServiceAccountRequest {
+const NAME: &'static str = "UpdateServiceAccountRequest";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.UpdateServiceAccountRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.UpdateServiceAccountRequest".into() }}
 /// The service account delete request.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteServiceAccountRequest {
