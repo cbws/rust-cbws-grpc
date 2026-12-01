@@ -1233,62 +1233,6 @@ impl ::prost::Name for NodeStatus {
 const NAME: &'static str = "NodeStatus";
 const PACKAGE: &'static str = "cbws.kubernetes.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.kubernetes.v1alpha1.NodePool.NodeStatus".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.kubernetes.v1alpha1.NodePool.NodeStatus".into() }}
-    /// How the compute agent runs on a pool's nodes.
-    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-    pub struct ComputeAgent {
-        /// Whether the pool's nodes run the agent. The other fields are refused while it is off,
-        /// since they would have no effect.
-        #[prost(bool, tag="1")]
-        pub enabled: bool,
-        /// The features of the agent to switch off. Every feature is on unless named here.
-        #[prost(enumeration="compute_agent::Feature", repeated, packed="false", tag="2")]
-        pub disabled_features: ::prost::alloc::vec::Vec<i32>,
-        /// Whether the agent sends the node's journal and kernel log to the logging of the
-        /// cluster's project, as the pool's service account. Off unless set, and refused while the
-        /// pool has no service account, since the node would have no identity to send them as.
-        #[prost(bool, tag="3")]
-        pub machine_logs: bool,
-    }
-    /// Nested message and enum types in `ComputeAgent`.
-    pub mod compute_agent {
-        /// A feature of the agent that can be switched off.
-        #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
-        #[repr(i32)]
-        pub enum Feature {
-            /// Not a feature. Refused.
-            Unspecified = 0,
-            /// Running commands on the node, which logging in to it through the agent needs.
-            Exec = 1,
-            /// Forwarding connections to ports on the node's loopback.
-            Forward = 2,
-        }
-        impl Feature {
-            /// String value of the enum field names used in the ProtoBuf definition.
-            ///
-            /// The values are not transformed in any way and thus are considered stable
-            /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-            pub fn as_str_name(&self) -> &'static str {
-                match self {
-                    Self::Unspecified => "FEATURE_UNSPECIFIED",
-                    Self::Exec => "FEATURE_EXEC",
-                    Self::Forward => "FEATURE_FORWARD",
-                }
-            }
-            /// Creates an enum from field names used in the ProtoBuf definition.
-            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-                match value {
-                    "FEATURE_UNSPECIFIED" => Some(Self::Unspecified),
-                    "FEATURE_EXEC" => Some(Self::Exec),
-                    "FEATURE_FORWARD" => Some(Self::Forward),
-                    _ => None,
-                }
-            }
-        }
-    }
-impl ::prost::Name for ComputeAgent {
-const NAME: &'static str = "ComputeAgent";
-const PACKAGE: &'static str = "cbws.kubernetes.v1alpha1";
-fn full_name() -> ::prost::alloc::string::String { "cbws.kubernetes.v1alpha1.NodePool.ComputeAgent".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.kubernetes.v1alpha1.NodePool.ComputeAgent".into() }}
     /// The state of a node pool, which is separate from the state of its cluster. A pool can be
     /// provisioning or failed while the cluster serves normally.
     #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
