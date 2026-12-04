@@ -214,7 +214,8 @@ pub struct CreateProjectRequest {
     /// `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
     /// in it, in the form `folders/{folder}` or
     /// `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-    /// fails with NOT_FOUND.
+    /// fails with NOT_FOUND. The resource reference names only the
+    /// organization type, because it can name one type; a folder is valid too.
     #[prost(string, tag="1")]
     pub parent: ::prost::alloc::string::String,
     /// Required. The ID of the project, without the `projects/` prefix, such
