@@ -393,6 +393,51 @@ impl ::prost::Name for GenerateAccessTokenResponse {
 const NAME: &'static str = "GenerateAccessTokenResponse";
 const PACKAGE: &'static str = "cbws.iam.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.GenerateAccessTokenResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.GenerateAccessTokenResponse".into() }}
+/// The ID token request.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GenerateIdTokenRequest {
+    /// Required. The resource name of the service account, in the form
+    /// `projects/{project}/serviceAccounts/{email}`.
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    /// Optional. The service accounts to delegate through, in order, each in the
+    /// form `projects/-/serviceAccounts/{email_or_unique_id}`, and at most 10
+    /// of them. The caller needs `iam.cbws.xyz/ServiceAccount/generateAccessToken`
+    /// on the first, each delegate needs it on the next, and the last needs
+    /// `iam.cbws.xyz/ServiceAccount/generateIdToken` on `name`.
+    #[prost(string, repeated, tag="2")]
+    pub delegates: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// Required. The audience the token is for, which becomes its `aud` claim.
+    #[prost(string, tag="3")]
+    pub audience: ::prost::alloc::string::String,
+    /// Whether the token carries the service account's email address in its
+    /// `email` claim, with `email_verified` set to true.
+    #[prost(bool, tag="4")]
+    pub include_email: bool,
+}
+impl ::prost::Name for GenerateIdTokenRequest {
+const NAME: &'static str = "GenerateIdTokenRequest";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.GenerateIdTokenRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.GenerateIdTokenRequest".into() }}
+/// The ID token response.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GenerateIdTokenResponse {
+    /// The ID token, a JWT in compact serialization.
+    #[prost(string, tag="1")]
+    pub token: ::prost::alloc::string::String,
+    /// When the token expires. Read the lifetime from here or from the token's
+    /// `exp` claim, rather than assume one.
+    #[prost(message, optional, tag="2")]
+    pub expire_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// The unique identifier (`jti`) of the generated ID token, for audit
+    /// correlation.
+    #[prost(string, tag="3")]
+    pub token_id: ::prost::alloc::string::String,
+}
+impl ::prost::Name for GenerateIdTokenResponse {
+const NAME: &'static str = "GenerateIdTokenResponse";
+const PACKAGE: &'static str = "cbws.iam.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.iam.v1alpha1.GenerateIdTokenResponse".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.iam.v1alpha1.GenerateIdTokenResponse".into() }}
 /// The JWT signing request.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SignJwtRequest {
