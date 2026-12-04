@@ -1,5 +1,12 @@
 // @generated
 pub mod cbws {
+    pub mod billing {
+        // @@protoc_insertion_point(attribute:cbws.billing.v1alpha1)
+        pub mod v1alpha1 {
+            include!("cbws/billing/v1alpha1/cbws.billing.v1alpha1.rs");
+            // @@protoc_insertion_point(cbws.billing.v1alpha1)
+        }
+    }
     pub mod compute {
         // @@protoc_insertion_point(attribute:cbws.compute.v1alpha1)
         pub mod v1alpha1 {
