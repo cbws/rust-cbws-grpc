@@ -162,6 +162,11 @@ pub struct Machine {
     /// to the permission on the machine. The account may live in another project, provided that
     /// project's owner allows the Compute service agent of the machine's project to generate access
     /// tokens for it.
+    ///
+    /// After create, it is changed with UpdateMachine, which needs
+    /// `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+    /// `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+    /// account the machine ran as.
     #[prost(string, tag="18")]
     pub service_account: ::prost::alloc::string::String,
     /// The current state of the machine. Unset when the request's read mask
@@ -721,6 +726,38 @@ impl ::prost::Name for ResizeMachineMetadata {
 const NAME: &'static str = "ResizeMachineMetadata";
 const PACKAGE: &'static str = "cbws.compute.v1alpha1";
 fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.ResizeMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.ResizeMachineMetadata".into() }}
+/// The request to update a machine.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UpdateMachineRequest {
+    /// Required. The machine to update. Its `name` identifies the machine, such
+    /// as `projects/my-project-123/machines/web-1`. Only the fields that
+    /// `update_mask` names are read.
+    #[prost(message, optional, tag="1")]
+    pub machine: ::core::option::Option<Machine>,
+    /// Required. The fields to change. The only field that can be changed is
+    /// `service_account`. A mask that is missing, or that names any other
+    /// field, is refused with `INVALID_ARGUMENT`.
+    #[prost(message, optional, tag="2")]
+    pub update_mask: ::core::option::Option<::prost_types::FieldMask>,
+}
+impl ::prost::Name for UpdateMachineRequest {
+const NAME: &'static str = "UpdateMachineRequest";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.UpdateMachineRequest".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.UpdateMachineRequest".into() }}
+/// The metadata of an update machine operation.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UpdateMachineMetadata {
+    /// When the operation was created. Unset where the time is not known.
+    #[prost(message, optional, tag="1")]
+    pub create_time: ::core::option::Option<::prost_types::Timestamp>,
+    /// When the operation finished, successfully or not. Unset while it runs.
+    #[prost(message, optional, tag="2")]
+    pub end_time: ::core::option::Option<::prost_types::Timestamp>,
+}
+impl ::prost::Name for UpdateMachineMetadata {
+const NAME: &'static str = "UpdateMachineMetadata";
+const PACKAGE: &'static str = "cbws.compute.v1alpha1";
+fn full_name() -> ::prost::alloc::string::String { "cbws.compute.v1alpha1.UpdateMachineMetadata".into() }fn type_url() -> ::prost::alloc::string::String { "/cbws.compute.v1alpha1.UpdateMachineMetadata".into() }}
 /// The request to delete a machine.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DeleteMachineRequest {
